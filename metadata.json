@@ -1,0 +1,6 @@
+{
+  "name": "Soulframe Gear Optimizer",
+  "description": "Real-time build calculator, Virtue optimizer, and Preludes 17 equipment compendium for Soulframe.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

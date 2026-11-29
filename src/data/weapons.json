@@ -1,0 +1,1314 @@
+[
+  {
+    "name": "Avex",
+    "slot": "Weapon",
+    "type": "Bow",
+    "moveset": "Heavy Stab",
+    "requirements": {
+      "courage": 13,
+      "spirit": 0,
+      "grace": 11
+    },
+    "attunement": {
+      "courage": 3,
+      "spirit": 0,
+      "grace": 2
+    },
+    "baseAttack": 45,
+    "maxAttack": 93,
+    "damageCap": 181,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Basker's Wrest",
+    "slot": "Sidearm",
+    "type": "Magick",
+    "moveset": "Wrist Casters",
+    "requirements": {
+      "courage": 7,
+      "spirit": 8,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 2,
+      "grace": 0
+    },
+    "baseAttack": 34,
+    "maxAttack": 82,
+    "damageCap": 153,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Blitzel",
+    "slot": "Weapon",
+    "type": "Bow",
+    "moveset": "Arrow Hail",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 12
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 0,
+      "grace": 2
+    },
+    "baseAttack": 47,
+    "maxAttack": 95,
+    "damageCap": 186,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Bog & Myrtle",
+    "slot": "Weapon",
+    "type": "Shield",
+    "moveset": "Sword & Shield",
+    "requirements": {
+      "courage": 11,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 0,
+      "grace": 2
+    },
+    "baseAttack": 42,
+    "maxAttack": 96,
+    "damageCap": 179,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Cenotaph",
+    "slot": "Weapon",
+    "type": "Long Blade",
+    "moveset": "Cleaver",
+    "requirements": {
+      "courage": 14,
+      "spirit": 9,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 3,
+      "spirit": 2,
+      "grace": 0
+    },
+    "baseAttack": 53,
+    "maxAttack": 107,
+    "damageCap": 207,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Clivers",
+    "slot": "Sidearm",
+    "type": "Short Blade",
+    "moveset": "Dual Blades",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 12
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 0,
+      "grace": 2
+    },
+    "baseAttack": 25,
+    "maxAttack": 52,
+    "damageCap": 100,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Cobladh",
+    "slot": "Sidearm",
+    "type": "Short Blade",
+    "moveset": "Dagger",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 7
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 2
+    },
+    "baseAttack": 41,
+    "maxAttack": 95,
+    "damageCap": 177,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Dewelion",
+    "slot": "Weapon",
+    "type": "Long Blade",
+    "moveset": "Rapier",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 19
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 2,
+      "grace": 3
+    },
+    "baseAttack": 48,
+    "maxAttack": 102,
+    "damageCap": 194,
+    "patch": "P14"
+  },
+  {
+    "name": "Duhk Halic",
+    "slot": "Weapon",
+    "type": "Polearm",
+    "moveset": "Polearm",
+    "requirements": {
+      "courage": 12,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 2,
+      "grace": 0
+    },
+    "baseAttack": 66,
+    "maxAttack": 120,
+    "damageCap": 239,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Espadarte",
+    "slot": "Weapon",
+    "type": "Long Blade",
+    "moveset": "Rapier",
+    "requirements": {
+      "courage": 6,
+      "spirit": 0,
+      "grace": 8
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 0,
+      "grace": 2
+    },
+    "baseAttack": 46,
+    "maxAttack": 100,
+    "damageCap": 189,
+    "patch": "P14"
+  },
+  {
+    "name": "Esthelle",
+    "slot": "Sidearm",
+    "type": "Magick",
+    "moveset": "Wrist Casters",
+    "requirements": {
+      "courage": 0,
+      "spirit": 7,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 2,
+      "grace": 0
+    },
+    "baseAttack": 34,
+    "maxAttack": 82,
+    "damageCap": 153,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Falx",
+    "slot": "Weapon",
+    "type": "Long Blade",
+    "moveset": "Cleaver",
+    "requirements": {
+      "courage": 12,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 3,
+      "spirit": 0,
+      "grace": 0
+    },
+    "baseAttack": 54,
+    "maxAttack": 108,
+    "damageCap": 209,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Farilwyd",
+    "slot": "Weapon",
+    "type": "Polearm",
+    "moveset": "Polearm",
+    "requirements": {
+      "courage": 12,
+      "spirit": 0,
+      "grace": 10
+    },
+    "attunement": {
+      "courage": 3,
+      "spirit": 0,
+      "grace": 2
+    },
+    "baseAttack": 68,
+    "maxAttack": 122,
+    "damageCap": 244,
+    "patch": "P15"
+  },
+  {
+    "name": "Gathannan",
+    "slot": "Weapon",
+    "type": "Polearm",
+    "moveset": "Polearm",
+    "requirements": {
+      "courage": 19,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 3,
+      "spirit": 2,
+      "grace": 0
+    },
+    "baseAttack": 69,
+    "maxAttack": 123,
+    "damageCap": 247,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Grinn",
+    "slot": "Sidearm",
+    "type": "Short Blade",
+    "moveset": "Dagger",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 14
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 0,
+      "grace": 2
+    },
+    "baseAttack": 41,
+    "maxAttack": 95,
+    "damageCap": 177,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Gwylen",
+    "slot": "Weapon",
+    "type": "Magick",
+    "moveset": "Staff",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 1,
+      "grace": 0
+    },
+    "baseAttack": 40,
+    "maxAttack": 88,
+    "damageCap": 148,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Igne Mora",
+    "slot": "Weapon",
+    "type": "Long Blade",
+    "moveset": "Longsword",
+    "requirements": {
+      "courage": 9,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 0,
+      "grace": 2
+    },
+    "baseAttack": 49,
+    "maxAttack": 103,
+    "damageCap": 197,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Ilverac",
+    "slot": "Weapon",
+    "type": "Long Blade",
+    "moveset": "Longsword",
+    "requirements": {
+      "courage": 12,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 3,
+      "spirit": 0,
+      "grace": 0
+    },
+    "baseAttack": 52,
+    "maxAttack": 106,
+    "damageCap": 204,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Juniper",
+    "slot": "Weapon",
+    "type": "Bow",
+    "moveset": "Arrow Hail",
+    "requirements": {
+      "courage": 0,
+      "spirit": 5,
+      "grace": 7
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 2,
+      "grace": 2
+    },
+    "baseAttack": 45,
+    "maxAttack": 93,
+    "damageCap": 181,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Lyke-Wake",
+    "slot": "Weapon",
+    "type": "Shield",
+    "moveset": "Sword & Shield",
+    "requirements": {
+      "courage": 12,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 2,
+      "grace": 0
+    },
+    "baseAttack": 41,
+    "maxAttack": 95,
+    "damageCap": 177,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Maestro",
+    "slot": "Weapon",
+    "type": "Bow",
+    "moveset": "Arrow Hail",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 13
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 2,
+      "grace": 2
+    },
+    "baseAttack": 45,
+    "maxAttack": 93,
+    "damageCap": 181,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Marrow's Bane",
+    "slot": "Weapon",
+    "type": "Long Blade",
+    "moveset": "Cleaver",
+    "requirements": {
+      "courage": 21,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 4,
+      "spirit": 0,
+      "grace": 0
+    },
+    "baseAttack": 54,
+    "maxAttack": 108,
+    "damageCap": 209,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Navalha",
+    "slot": "Weapon",
+    "type": "Long Blade",
+    "moveset": "Rapier",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 14
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 3
+    },
+    "baseAttack": 43,
+    "maxAttack": 97,
+    "damageCap": 182,
+    "patch": "P14"
+  },
+  {
+    "name": "Needleseye",
+    "slot": "Weapon",
+    "type": "Heavy",
+    "moveset": "Greatsword",
+    "requirements": {
+      "courage": 18,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 3,
+      "spirit": 0,
+      "grace": 0
+    },
+    "baseAttack": 66,
+    "maxAttack": 120,
+    "damageCap": 239,
+    "patch": "P12"
+  },
+  {
+    "name": "Nettle",
+    "slot": "Sidearm",
+    "type": "Short Blade",
+    "moveset": "Dagger",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 1
+    },
+    "baseAttack": 41,
+    "maxAttack": 95,
+    "damageCap": 156,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Nurash",
+    "slot": "Weapon",
+    "type": "Long Blade",
+    "moveset": "Cleaver",
+    "requirements": {
+      "courage": 15,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 0,
+      "grace": 2
+    },
+    "baseAttack": 54,
+    "maxAttack": 108,
+    "damageCap": 209,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Odiac",
+    "slot": "Sidearm",
+    "type": "Magick",
+    "moveset": "Wrist Casters",
+    "requirements": {
+      "courage": 6,
+      "spirit": 6,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 2,
+      "grace": 0
+    },
+    "baseAttack": 35,
+    "maxAttack": 83,
+    "damageCap": 156,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Orst-III",
+    "slot": "Weapon",
+    "type": "Heavy",
+    "moveset": "Heavy Mace",
+    "requirements": {
+      "courage": 12,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 0,
+      "grace": 0
+    },
+    "baseAttack": 76,
+    "maxAttack": 130,
+    "damageCap": 264,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Oryn-Umbr",
+    "slot": "Weapon",
+    "type": "Shield",
+    "moveset": "Sword & Shield",
+    "requirements": {
+      "courage": 13,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 3,
+      "spirit": 0,
+      "grace": 0
+    },
+    "baseAttack": 41,
+    "maxAttack": 95,
+    "damageCap": 177,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Precklies",
+    "slot": "Sidearm",
+    "type": "Flyblade",
+    "moveset": "Flyblades",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 1
+    },
+    "baseAttack": 31,
+    "maxAttack": 79,
+    "damageCap": 130,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Purity",
+    "slot": "Weapon",
+    "type": "Heavy",
+    "moveset": "Greatsword",
+    "requirements": {
+      "courage": 17,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 3,
+      "spirit": 2,
+      "grace": 0
+    },
+    "baseAttack": 68,
+    "maxAttack": 122,
+    "damageCap": 244,
+    "patch": "P12"
+  },
+  {
+    "name": "Rivt-II",
+    "slot": "Weapon",
+    "type": "Short Blade",
+    "moveset": "Dual Blades",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 13
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 3
+    },
+    "baseAttack": 26,
+    "maxAttack": 53,
+    "damageCap": 102,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Rook",
+    "slot": "Weapon",
+    "type": "Polearm",
+    "moveset": "Polearm",
+    "requirements": {
+      "courage": 11,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 2,
+      "grace": 0
+    },
+    "baseAttack": 65,
+    "maxAttack": 119,
+    "damageCap": 237,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Rostrum",
+    "slot": "Weapon",
+    "type": "Short Blade",
+    "moveset": "Dagger",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 12
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 2,
+      "grace": 2
+    },
+    "baseAttack": 41,
+    "maxAttack": 95,
+    "damageCap": 177,
+    "patch": "P12",
+    "event": "Thawtide"
+  },
+  {
+    "name": "Seathorn",
+    "slot": "Weapon",
+    "type": "Magick",
+    "moveset": "Staff",
+    "requirements": {
+      "courage": 0,
+      "spirit": 18,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 3,
+      "grace": 2
+    },
+    "baseAttack": 44,
+    "maxAttack": 92,
+    "damageCap": 178,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Silistavf",
+    "slot": "Weapon",
+    "type": "Magick",
+    "moveset": "Staff",
+    "requirements": {
+      "courage": 8,
+      "spirit": 15,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 2,
+      "grace": 0
+    },
+    "baseAttack": 47,
+    "maxAttack": 95,
+    "damageCap": 186,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Skílter",
+    "slot": "Sidearm",
+    "type": "Flyblade",
+    "moveset": "Flyblades",
+    "requirements": {
+      "courage": 7,
+      "spirit": 0,
+      "grace": 6
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 0,
+      "grace": 2
+    },
+    "baseAttack": 33,
+    "maxAttack": 81,
+    "damageCap": 151,
+    "patch": "P10"
+  },
+  {
+    "name": "Sollos-I",
+    "slot": "Weapon",
+    "type": "Long Blade",
+    "moveset": "Longsword",
+    "requirements": {
+      "courage": 13,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 3,
+      "spirit": 0,
+      "grace": 0
+    },
+    "baseAttack": 47,
+    "maxAttack": 101,
+    "damageCap": 192,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Stultin",
+    "slot": "Weapon",
+    "type": "Long Blade",
+    "moveset": "Longsword",
+    "requirements": {
+      "courage": 16,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 3,
+      "spirit": 0,
+      "grace": 0
+    },
+    "baseAttack": 53,
+    "maxAttack": 107,
+    "damageCap": 207,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Tessard",
+    "slot": "Weapon",
+    "type": "Long Blade",
+    "moveset": "Longsword",
+    "requirements": {
+      "courage": 14,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 2,
+      "grace": 0
+    },
+    "baseAttack": 48,
+    "maxAttack": 102,
+    "damageCap": 194,
+    "patch": "Preludes"
+  },
+  {
+    "name": "The Alder",
+    "slot": "Weapon",
+    "type": "Magick",
+    "moveset": "Staff",
+    "requirements": {
+      "courage": 0,
+      "spirit": 7,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 2,
+      "grace": 0
+    },
+    "baseAttack": 41,
+    "maxAttack": 89,
+    "damageCap": 171,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "The Erstroot",
+    "slot": "Weapon",
+    "type": "Magick",
+    "moveset": "Staff",
+    "requirements": {
+      "courage": 0,
+      "spirit": 16,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 3,
+      "grace": 0
+    },
+    "baseAttack": 42,
+    "maxAttack": 90,
+    "damageCap": 173,
+    "patch": "P11"
+  },
+  {
+    "name": "The Ivor",
+    "slot": "Weapon",
+    "type": "Long Blade",
+    "moveset": "Longsword",
+    "requirements": {
+      "courage": 7,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 0,
+      "grace": 0
+    },
+    "baseAttack": 47,
+    "maxAttack": 101,
+    "damageCap": 192,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "The Paragon",
+    "slot": "Weapon",
+    "type": "Heavy",
+    "moveset": "Greatsword",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 2,
+      "grace": 2
+    },
+    "baseAttack": 64,
+    "maxAttack": 118,
+    "damageCap": 234,
+    "patch": "P12",
+    "event": "Founders"
+  },
+  {
+    "name": "The Royal Tines",
+    "slot": "Weapon",
+    "type": "Short Blade",
+    "moveset": "Dual Blades",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 10
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 2,
+      "grace": 2
+    },
+    "baseAttack": 26,
+    "maxAttack": 53,
+    "damageCap": 102,
+    "patch": "Preludes"
+  },
+  {
+    "name": "The Starling",
+    "slot": "Weapon",
+    "type": "Bow",
+    "moveset": "Arrow Hail",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 7
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 2
+    },
+    "baseAttack": 45,
+    "maxAttack": 93,
+    "damageCap": 181,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Thistle",
+    "slot": "Weapon",
+    "type": "Bow",
+    "moveset": "Arrow Hail",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 1
+    },
+    "baseAttack": 44,
+    "maxAttack": 92,
+    "damageCap": 156,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Thrice Spurns",
+    "slot": "Sidearm",
+    "type": "Flyblade",
+    "moveset": "Flyblades",
+    "requirements": {
+      "courage": 7,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 0,
+      "grace": 0
+    },
+    "baseAttack": 32,
+    "maxAttack": 80,
+    "damageCap": 148,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Unsula",
+    "slot": "Weapon",
+    "type": "Short Blade",
+    "moveset": "Dual Blades",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 10
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 0,
+      "grace": 2
+    },
+    "baseAttack": 26,
+    "maxAttack": 53,
+    "damageCap": 102,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Vasp-IV",
+    "slot": "Weapon",
+    "type": "Polearm",
+    "moveset": "Polearm",
+    "requirements": {
+      "courage": 13,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 3,
+      "spirit": 0,
+      "grace": 0
+    },
+    "baseAttack": 65,
+    "maxAttack": 119,
+    "damageCap": 237,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Veilk",
+    "slot": "Weapon",
+    "type": "Polearm",
+    "moveset": "Poleaxe",
+    "requirements": {
+      "courage": 13,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 3,
+      "spirit": 0,
+      "grace": 0
+    },
+    "baseAttack": 59,
+    "maxAttack": 113,
+    "damageCap": 222,
+    "patch": "Preludes"
+  },
+  {
+    "name": "Vetch",
+    "slot": "Weapon",
+    "type": "Long Blade",
+    "moveset": "Longsword",
+    "requirements": {
+      "courage": 11,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 0,
+      "grace": 2
+    },
+    "baseAttack": 48,
+    "maxAttack": 102,
+    "damageCap": 194,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Virdigris",
+    "slot": "Sidearm",
+    "type": "Short Blade",
+    "moveset": "Dagger",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 12
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 2,
+      "grace": 2
+    },
+    "baseAttack": 41,
+    "maxAttack": 95,
+    "damageCap": 177,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Vrusht-IX",
+    "slot": "Weapon",
+    "type": "Heavy",
+    "moveset": "Heavy Mace",
+    "requirements": {
+      "courage": 18,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 3,
+      "spirit": 0,
+      "grace": 0
+    },
+    "baseAttack": 63,
+    "maxAttack": 117,
+    "damageCap": 232,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Witan",
+    "slot": "Sidearm",
+    "type": "Short Blade",
+    "moveset": "Dagger",
+    "requirements": {
+      "courage": 0,
+      "spirit": 6,
+      "grace": 6
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 2,
+      "grace": 2
+    },
+    "baseAttack": 41,
+    "maxAttack": 95,
+    "damageCap": 177,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Wulder",
+    "slot": "Weapon",
+    "type": "Long Blade",
+    "moveset": "Longsword",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 1,
+      "spirit": 0,
+      "grace": 0
+    },
+    "baseAttack": 46,
+    "maxAttack": 100,
+    "damageCap": 166,
+    "patch": "Early Preludes"
+  },
+  {
+    "name": "Dhrullai",
+    "slot": "Weapon",
+    "type": "Short Blade",
+    "moveset": "Dual Sickles",
+    "origin": "Ode'n",
+    "patch": "P17",
+    "requirements": {
+      "courage": 7,
+      "spirit": 0,
+      "grace": 9
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 0,
+      "grace": 3
+    },
+    "baseAttack": 26,
+    "maxAttack": 53,
+    "damageCap": 158
+  },
+  {
+    "name": "Fulkrom",
+    "slot": "Weapon",
+    "type": "Heavy",
+    "moveset": "Greataxe",
+    "origin": "Mendicant",
+    "patch": "P17",
+    "requirements": {
+      "courage": 19,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 3,
+      "spirit": 2,
+      "grace": 0
+    },
+    "baseAttack": 70,
+    "maxAttack": 124,
+    "damageCap": 360
+  },
+  {
+    "name": "Goody's Edge",
+    "slot": "Sidearm",
+    "type": "Short Blade",
+    "moveset": "Dual Sickles",
+    "origin": "Feykin",
+    "patch": "P17",
+    "requirements": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 15
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 0,
+      "grace": 3
+    },
+    "baseAttack": 25,
+    "maxAttack": 52,
+    "damageCap": 155,
+    "event": "Bita's Eve"
+  },
+  {
+    "name": "Loksprik",
+    "slot": "Weapon",
+    "type": "Short Blade",
+    "moveset": "Dagger",
+    "origin": "Ode'n",
+    "patch": "P17",
+    "requirements": {
+      "courage": 0,
+      "spirit": 6,
+      "grace": 10
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 2,
+      "grace": 3
+    },
+    "baseAttack": 37,
+    "maxAttack": 91,
+    "damageCap": 278
+  },
+  {
+    "name": "Creance",
+    "slot": "Weapon",
+    "type": "Heavy",
+    "moveset": "Heavy Mace",
+    "origin": "Ode'n",
+    "patch": "P17",
+    "requirements": {
+      "courage": 22,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 3,
+      "spirit": 0,
+      "grace": 0
+    },
+    "baseAttack": 49,
+    "maxAttack": 103,
+    "damageCap": 308
+  },
+  {
+    "name": "Wreath",
+    "slot": "Weapon",
+    "type": "Heavy",
+    "moveset": "Heavy Mace",
+    "origin": "Mendicant",
+    "patch": "P17",
+    "requirements": {
+      "courage": 18,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 3,
+      "spirit": 0,
+      "grace": 0
+    },
+    "baseAttack": 63,
+    "maxAttack": 117,
+    "damageCap": 343
+  },
+  {
+    "name": "Grimana",
+    "slot": "Sidearm",
+    "type": "Short Blade",
+    "moveset": "Rapier",
+    "origin": "Feykin",
+    "patch": "P17",
+    "requirements": {
+      "courage": 10,
+      "spirit": 0,
+      "grace": 12
+    },
+    "attunement": {
+      "courage": 2,
+      "spirit": 0,
+      "grace": 3
+    },
+    "baseAttack": 45,
+    "maxAttack": 99,
+    "damageCap": 298
+  },
+  {
+    "name": "Gystalt",
+    "slot": "Weapon",
+    "type": "Magick",
+    "moveset": "Staff",
+    "origin": "Ode'n",
+    "patch": "P17",
+    "requirements": {
+      "courage": 0,
+      "spirit": 11,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 0,
+      "spirit": 3,
+      "grace": 0
+    },
+    "baseAttack": 12,
+    "maxAttack": 60,
+    "damageCap": 200
+  },
+  {
+    "name": "Nasilk-Urytes-III",
+    "slot": "Weapon",
+    "type": "Shield",
+    "moveset": "Hammer & Shield",
+    "origin": "Ode'n",
+    "patch": "P17",
+    "requirements": {
+      "courage": 15,
+      "spirit": 0,
+      "grace": 0
+    },
+    "attunement": {
+      "courage": 3,
+      "spirit": 0,
+      "grace": 0
+    },
+    "baseAttack": 36,
+    "maxAttack": 90,
+    "damageCap": 275
+  }
+]
