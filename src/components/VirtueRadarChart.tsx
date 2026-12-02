@@ -53,41 +53,41 @@ export const VirtueRadarChart: React.FC<VirtueRadarChartProps> = ({
       <div className="h-[235px] w-full">
         <ResponsiveContainer width="100%" height="100%">
           <RadarChart cx="50%" cy="52%" outerRadius="72%" data={data}>
-            <PolarGrid stroke="#64748b" strokeOpacity={0.28} />
+            <PolarGrid stroke="var(--color-slate-500)" strokeOpacity={0.28} />
             <PolarAngleAxis
               dataKey="virtue"
-              tick={{ fill: '#94a3b8', fontSize: 12, fontWeight: 600 }}
+              tick={{ fill: 'var(--color-slate-400)', fontSize: 12, fontWeight: 600 }}
             />
             <PolarRadiusAxis
               angle={90}
               domain={[0, maxDomain]}
-              tick={{ fill: '#64748b', fontSize: 10 }}
+              tick={{ fill: 'var(--color-slate-500)', fontSize: 10 }}
               axisLine={false}
             />
             <Radar
               name={t.allocator.idealBalanced}
               dataKey="balanced"
-              stroke="#64748b"
+              stroke="var(--color-slate-500)"
               strokeWidth={1.75}
               strokeDasharray="4 4"
-              fill="#64748b"
+              fill="var(--color-slate-500)"
               fillOpacity={0.12}
             />
             <Radar
               name={t.allocator.currentBuild}
               dataKey="current"
-              stroke="#C89B4B"
+              stroke="var(--color-accent)"
               strokeWidth={2.25}
-              fill="#C89B4B"
+              fill="var(--color-accent)"
               fillOpacity={0.32}
             />
             <Tooltip
               contentStyle={{
-                backgroundColor: '#0F151D',
-                borderColor: '#1E293B',
+                backgroundColor: 'var(--color-surface)',
+                borderColor: 'var(--color-slate-700)',
                 borderRadius: '8px',
                 fontSize: '12px',
-                color: '#F1F5F9'
+                color: 'var(--color-slate-100)'
               }}
               itemStyle={{ fontVariantNumeric: 'tabular-nums' }}
             />

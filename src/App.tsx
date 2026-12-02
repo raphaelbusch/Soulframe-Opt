@@ -26,6 +26,7 @@ import {
   reconcileStatsWithBudget
 } from './utils/calculator';
 import { Language } from './utils/i18n';
+import { applyTheme, parseTheme, THEME_STORAGE_KEY, ThemeId } from './utils/theme';
 import {
   parseEnvoyBudget,
   parseList,
@@ -54,7 +55,7 @@ const TabFallback = () => (
 );
 
 const STORAGE_KEYS = {
-  theme: 'sf_theme_v2',
+  theme: THEME_STORAGE_KEY,
   lang: 'sf_lang_v3',
   exclusions: 'sf_exclusions_v2',
   customWeapons: 'sf_custom_weapons_v2',
@@ -66,10 +67,9 @@ const STORAGE_KEYS = {
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('allocator');
 
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.theme);
-    return saved ? saved === 'dark' : true;
-  });
+  const [theme, setTheme] = useState<ThemeId>(() =>
+    parseTheme(localStorage.getItem(STORAGE_KEYS.theme))
+  );
 
   const [lang, setLang] = useState<Language>(() => {
     const saved = localStorage.getItem(STORAGE_KEYS.lang);
@@ -156,11 +156,9 @@ export default function App() {
 
   // Sync theme class on <html>
   useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) root.classList.add('dark');
-    else root.classList.remove('dark');
-    localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
-  }, [isDark]);
+    applyTheme(theme);
+    localStorage.setItem(STORAGE_KEYS.theme, theme);
+  }, [theme]);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.lang, lang);
@@ -313,7 +311,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100">
+    <div className="app-shell min-h-screen flex flex-col bg-slate-50 dark:bg-app text-slate-900 dark:text-slate-100">
       <TopBar
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -324,8 +322,8 @@ export default function App() {
       <WorkspaceToolbar
         lang={lang}
         onLangChange={setLang}
-        isDark={isDark}
-        onToggleTheme={() => setIsDark((d) => !d)}
+        theme={theme}
+        onThemeChange={setTheme}
         counts={{
           weapons: allWeapons.length,
           armor: allArmor.length,

@@ -135,7 +135,7 @@ export const CompendiumView: React.FC<CompendiumViewProps> = ({
 
       {/* Filter & Section Controls */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-[#121923] border border-slate-200 dark:border-slate-800 overflow-x-auto">
+        <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-inset border border-slate-200 dark:border-slate-800 overflow-x-auto">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -143,7 +143,7 @@ export const CompendiumView: React.FC<CompendiumViewProps> = ({
               onClick={() => setSection(tab.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 section === tab.id
-                  ? 'bg-white dark:bg-[#1E2735] text-slate-900 dark:text-[#E2BA6C] shadow-xs'
+                  ? 'bg-white dark:bg-raised text-slate-900 dark:text-accent-soft shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
@@ -158,7 +158,7 @@ export const CompendiumView: React.FC<CompendiumViewProps> = ({
               type="checkbox"
               checked={onlyP17}
               onChange={(e) => setOnlyP17(e.target.checked)}
-              className="w-4 h-4 rounded accent-[#C89B4B]"
+              className="w-4 h-4 rounded accent-accent"
             />
             <span>{t.compendium.onlyP17}</span>
           </label>
@@ -170,7 +170,7 @@ export const CompendiumView: React.FC<CompendiumViewProps> = ({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t.compendium.searchPlaceholder}
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#111720] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C89B4B]"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-surface text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
         </div>
@@ -178,11 +178,11 @@ export const CompendiumView: React.FC<CompendiumViewProps> = ({
 
       {/* Weapons Table */}
       {section === 'weapons' && (
-        <div className="bg-white dark:bg-[#111720] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+        <div className="bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-[#0D1219]">
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-inset">
                   <th className="py-2.5 px-4 font-medium">{t.compendium.nameCol}</th>
                   <th className="py-2.5 px-4 font-medium">{t.compendium.slotClassCol}</th>
                   <th className="py-2.5 px-4 font-medium">{t.compendium.reqsCol}</th>
@@ -196,20 +196,20 @@ export const CompendiumView: React.FC<CompendiumViewProps> = ({
                 {filteredWeapons.map((w) => (
                   <tr
                     key={w.name}
-                    className="hover:bg-slate-50 dark:hover:bg-[#161E2A] transition-colors"
+                    className="hover:bg-slate-50 dark:hover:bg-raised transition-colors"
                   >
                     <td className="py-2.5 px-4">
                       <a
                         href={getWikiUrl(w.name)}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 font-medium text-slate-900 dark:text-slate-100 hover:text-[#C89B4B]"
+                        className="inline-flex items-center gap-1.5 font-medium text-slate-900 dark:text-slate-100 hover:text-accent"
                       >
                         <span>{w.name}</span>
                         <ExternalLink className="w-3 h-3 opacity-50" />
                       </a>
                       {w.patch && (
-                        <span className="ml-2 text-xs font-semibold text-[#9A7026] dark:text-[#C89B4B]">
+                        <span className="ml-2 text-xs font-semibold text-accent-strong dark:text-accent">
                           {w.patch}
                           {w.event ? ` · ${w.event}` : ''}
                         </span>
@@ -237,7 +237,7 @@ export const CompendiumView: React.FC<CompendiumViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onSendToMaxer(w)}
-                        className="text-xs font-medium text-[#9A7026] dark:text-[#C89B4B] hover:underline whitespace-nowrap"
+                        className="text-xs font-medium text-accent-strong dark:text-accent hover:underline whitespace-nowrap"
                       >
                         {t.compendium.useInMaxer}
                       </button>
@@ -252,11 +252,11 @@ export const CompendiumView: React.FC<CompendiumViewProps> = ({
 
       {/* Armor Table */}
       {section === 'armor' && (
-        <div className="bg-white dark:bg-[#111720] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+        <div className="bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-[#0D1219]">
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-inset">
                   <th className="py-2.5 px-4 font-medium">{t.compendium.pieceCol}</th>
                   <th className="py-2.5 px-4 font-medium">{t.compendium.slotSetCol}</th>
                   <th className="py-2.5 px-4 font-medium">{t.compendium.reqsCol}</th>
@@ -269,19 +269,19 @@ export const CompendiumView: React.FC<CompendiumViewProps> = ({
                 {filteredArmor.map((a) => (
                   <tr
                     key={a.name}
-                    className="hover:bg-slate-50 dark:hover:bg-[#161E2A] transition-colors"
+                    className="hover:bg-slate-50 dark:hover:bg-raised transition-colors"
                   >
                     <td className="py-2.5 px-4">
                       <a
                         href={getWikiUrl(a.name)}
                         target="_blank"
                         rel="noreferrer"
-                        className="font-medium text-slate-900 dark:text-slate-100 hover:text-[#C89B4B]"
+                        className="font-medium text-slate-900 dark:text-slate-100 hover:text-accent"
                       >
                         {a.name}
                       </a>
                       {a.patch && (
-                        <span className="ml-2 text-xs font-semibold text-[#9A7026] dark:text-[#C89B4B]">
+                        <span className="ml-2 text-xs font-semibold text-accent-strong dark:text-accent">
                           {a.patch}
                           {a.event ? ` · ${a.event}` : ''}
                         </span>
@@ -317,19 +317,19 @@ export const CompendiumView: React.FC<CompendiumViewProps> = ({
           {filteredTalismans.map((tl) => (
             <div
               key={tl.name}
-              className="p-4 rounded-xl bg-white dark:bg-[#111720] border border-slate-200 dark:border-slate-800"
+              className="p-4 rounded-xl bg-white dark:bg-surface border border-slate-200 dark:border-slate-800"
             >
               <div className="flex items-center justify-between gap-2">
                 <a
                   href={getWikiUrl(tl.name)}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-semibold text-sm text-slate-900 dark:text-slate-100 hover:text-[#C89B4B]"
+                  className="font-semibold text-sm text-slate-900 dark:text-slate-100 hover:text-accent"
                 >
                   {tl.name}
                 </a>
                 {tl.patch && (
-                  <span className="text-xs font-semibold text-[#9A7026] dark:text-[#C89B4B] text-right">
+                  <span className="text-xs font-semibold text-accent-strong dark:text-accent text-right">
                     {tl.patch}
                     {tl.event ? ` · ${tl.event}` : ''}
                   </span>
@@ -354,7 +354,7 @@ export const CompendiumView: React.FC<CompendiumViewProps> = ({
           {filteredPacts.map((pact) => (
             <div
               key={pact.id}
-              className="p-5 rounded-xl bg-white dark:bg-[#111720] border border-slate-200 dark:border-slate-800 space-y-3"
+              className="p-5 rounded-xl bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 space-y-3"
             >
               <div className="flex items-center justify-between">
                 <div>
@@ -367,7 +367,7 @@ export const CompendiumView: React.FC<CompendiumViewProps> = ({
                   </div>
                 </div>
                 {pact.patch && (
-                  <span className="text-xs font-semibold text-[#9A7026] dark:text-[#C89B4B]">
+                  <span className="text-xs font-semibold text-accent-strong dark:text-accent">
                     {pact.patch}
                     {pact.event ? ` · ${pact.event}` : ''}
                   </span>
@@ -408,14 +408,14 @@ export const CompendiumView: React.FC<CompendiumViewProps> = ({
           {filteredRunes.map((rune) => (
             <div
               key={rune.id}
-              className="p-4 rounded-xl bg-white dark:bg-[#111720] border border-slate-200 dark:border-slate-800 space-y-2"
+              className="p-4 rounded-xl bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 space-y-2"
             >
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100">
                   {rune.name}
                 </h3>
                 {rune.patch && (
-                  <span className="text-xs font-semibold text-[#9A7026] dark:text-[#C89B4B]">
+                  <span className="text-xs font-semibold text-accent-strong dark:text-accent">
                     {rune.patch}
                     {rune.event ? ` · ${rune.event}` : ''}
                   </span>

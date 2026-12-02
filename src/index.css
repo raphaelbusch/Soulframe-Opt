@@ -1,20 +1,79 @@
 @import "tailwindcss";
+
+/* "dark:" utilities apply to both dark themes (Dark and Soulframe). */
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant soulframe (&:where(.theme-soulframe, .theme-soulframe *));
+
+/*
+ * Semantic colour tokens. Components use these (bg-app, bg-surface,
+ * text-accent, ...) instead of raw hex values so each theme can remap them.
+ * The values below are the Dark theme; Light mostly uses Tailwind's slate
+ * scale directly, and Soulframe overrides everything further down.
+ */
+@theme {
+  --color-app: #0b0f14;
+  --color-surface: #111720;
+  --color-inset: #0e131b;
+  --color-raised: #151d28;
+
+  --color-accent: #c89b4b;
+  --color-accent-hover: #d4aa5b;
+  --color-accent-soft: #e2ba6c;
+  --color-accent-strong: #9a7026;
+  --color-accent-strong-hover: #825d1d;
+
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/*
+ * Soulframe theme: inspired by the game's Midrath palette — night-time
+ * forest greens, weathered bone/parchment text and antique gilded accents.
+ * It reuses the dark variant, so it only needs to remap tokens and the
+ * slate scale that dark: utilities read from.
+ */
+.theme-soulframe {
+  --color-app: #0d1310;
+  --color-surface: #141c17;
+  --color-inset: #101713;
+  --color-raised: #1b251f;
+
+  --color-accent: #cfa456;
+  --color-accent-hover: #dcb466;
+  --color-accent-soft: #e9c983;
+  --color-accent-strong: #a87d33;
+  --color-accent-strong-hover: #8d6727;
+
+  /* Bone → lichen → moss → loam */
+  --color-slate-50: #f7f2e6;
+  --color-slate-100: #ede5d2;
+  --color-slate-200: #ddd3bb;
+  --color-slate-300: #c3b99e;
+  --color-slate-400: #a39b81;
+  --color-slate-500: #817d68;
+  --color-slate-600: #5f604f;
+  --color-slate-700: #3c4637;
+  --color-slate-800: #2a342b;
+  --color-slate-900: #1a221c;
+  --color-slate-950: #0b100d;
+
+  --font-display: 'Cinzel', 'Outfit', Georgia, serif;
+}
 
 @layer base {
-  :root {
-    --font-display: 'Outfit', system-ui, sans-serif;
-    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  }
-
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 dark:bg-[#0B0F14] dark:text-slate-100 antialiased selection:bg-[#C89B4B]/30 selection:text-slate-950 dark:selection:text-amber-100;
+    @apply bg-slate-50 text-slate-900 dark:bg-app dark:text-slate-100 antialiased selection:bg-accent/30 selection:text-slate-950 dark:selection:text-amber-100;
   }
 
   h1, h2, h3, .font-display {
@@ -27,7 +86,104 @@
   }
 }
 
-/* Subtle custom scrollbar matching dark/light surfaces */
+/* Soulframe atmosphere: faint moss glow and gilded header rule. */
+.theme-soulframe body,
+.theme-soulframe .app-shell {
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, rgb(74 110 72 / 0.16), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgb(207 164 86 / 0.07), transparent 55%),
+    radial-gradient(1000px 700px at 50% 120%, rgb(46 82 70 / 0.18), transparent 60%);
+  background-attachment: fixed;
+}
+
+.theme-soulframe h1,
+.theme-soulframe h2 {
+  letter-spacing: 0.02em;
+}
+
+.gilded-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--color-accent) 70%, transparent) 20%,
+    var(--color-accent-soft) 50%,
+    color-mix(in oklab, var(--color-accent) 70%, transparent) 80%,
+    transparent
+  );
+}
+
+/* Themed range slider: same look in every theme and browser. */
+.sf-range {
+  --range-track: var(--color-slate-200);
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 1.25rem;
+  background: transparent;
+  cursor: pointer;
+}
+.dark .sf-range {
+  --range-track: var(--color-slate-700);
+}
+.sf-range:focus-visible {
+  outline: none;
+}
+.sf-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--range-color) 0 var(--range-fill, 0%),
+    var(--range-track) var(--range-fill, 0%)
+  );
+}
+.sf-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--range-track);
+}
+.sf-range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--range-color);
+}
+.sf-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border-radius: 999px;
+  background: var(--range-color);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+}
+.sf-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--range-color);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+}
+.dark .sf-range::-webkit-slider-thumb {
+  border-color: var(--color-surface);
+}
+.dark .sf-range::-moz-range-thumb {
+  border-color: var(--color-surface);
+}
+.sf-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--range-color) 40%, transparent);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle custom scrollbar matching the active theme */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -38,10 +194,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
+  background: color-mix(in oklab, var(--color-slate-400) 35%, transparent);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.4);
+  background: color-mix(in oklab, var(--color-slate-400) 55%, transparent);
 }
