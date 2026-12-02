@@ -192,6 +192,7 @@ export interface StatMaxerResult {
   totalStats: VirtueSpread;
   optimalJoinery: {
     name: string;
+    virtue: VirtueKey | null;
     tier: number;
     calc?: CalculatedWeaponStats;
   };

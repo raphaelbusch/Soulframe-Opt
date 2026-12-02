@@ -27,12 +27,40 @@ export const DEFAULT_ENVOY_BUDGET: EnvoyBudgetConfig = {
   elixirs: { courage: false, spirit: false, grace: false }
 };
 
+// Pact virtue nodes (Mora's Pride, Iridis' Favour, Saphene's Gift).
+// Rank N adds +N virtue and costs N Pact points, so the cumulative bonus
+// and the cumulative cost are equal: rank 3 = +6 virtue for 6 points.
 export const PACT_NODE_TIERS = [
-  { tier: 0, bonus: 0 },
-  { tier: 1, bonus: 1 },
-  { tier: 2, bonus: 3 },
-  { tier: 3, bonus: 6 }
+  { tier: 0, bonus: 0, cost: 0 },
+  { tier: 1, bonus: 1, cost: 1 },
+  { tier: 2, bonus: 3, cost: 3 },
+  { tier: 3, bonus: 6, cost: 6 }
 ] as const;
+
+// Spirit reduces Pact Arcanic cooldowns by 1.5% per point, capped at 90%.
+export const SPIRIT_CDR_PER_POINT = 0.015;
+export const SPIRIT_CDR_CAP = 0.9;
+
+export function computeSpiritCdr(spirit: number): number {
+  return Math.min(SPIRIT_CDR_CAP, Math.max(0, spirit) * SPIRIT_CDR_PER_POINT);
+}
+
+// Thresholds used by the breakpoint panel. These are this tool's own
+// heuristics for an "endgame-ready" build, not hard game rules.
+export const BREAKPOINT_TARGETS = {
+  life: 350,
+  gearTier: 21,
+  spirit: 30,
+  armorDefense: 85,
+  armorDefenseNear: 60,
+  pairedNearPct: 90
+} as const;
+
+// Upper bound for the Stat Maxer search space (points to distribute).
+export const MAX_MAXER_TOTAL_POINTS = 120;
+
+// Most Pact points that can be spent on virtue nodes (three nodes at rank 3).
+export const MAX_PACT_POINTS = PACT_NODE_TIERS[PACT_NODE_TIERS.length - 1].cost * 3;
 
 export interface EnvoyBudgetBounds {
   envoyLevel: number;
@@ -196,14 +224,18 @@ export function getPactCombinations(
   if (!pactEnabled || availablePactPoints <= 0) {
     return [{ courage: 0, spirit: 0, grace: 0, cost: 0 }];
   }
-  const TIERS = [0, 1, 3, 6];
   const combinations: PactCombination[] = [];
-  for (const c of TIERS) {
-    for (const s of TIERS) {
-      for (const g of TIERS) {
-        const cost = c + s + g;
+  for (const c of PACT_NODE_TIERS) {
+    for (const s of PACT_NODE_TIERS) {
+      for (const g of PACT_NODE_TIERS) {
+        const cost = c.cost + s.cost + g.cost;
         if (cost <= availablePactPoints) {
-          combinations.push({ courage: c, spirit: s, grace: g, cost });
+          combinations.push({
+            courage: c.bonus,
+            spirit: s.bonus,
+            grace: g.bonus,
+            cost
+          });
         }
       }
     }
@@ -223,10 +255,11 @@ export function checkRequirements(
 }
 
 export function getWeaponMaxPossibleDamage(weapon: Weapon, useMaxLevel = true): number {
-  const baseDamage = useMaxLevel ? weapon.maxAttack : weapon.baseAttack;
   if (weapon.damageCap && weapon.damageCap > 0) {
     return weapon.damageCap;
   }
+  // Fallback for custom weapons without an explicit cap.
+  const baseDamage = useMaxLevel ? weapon.maxAttack : weapon.baseAttack;
   return baseDamage + weapon.baseAttack * 1.5;
 }
 
@@ -238,10 +271,10 @@ export function estimateEnvoyLife(stats: VirtueSpread): number {
 export function evaluateBuildBreakpoints(
   result: StatMaxerResult
 ): BuildBreakpointSummary {
-  const lifeTarget = 350;
-  const gearTierTarget = 21;
-  const spiritTarget = 30;
-  const armorDefTarget = 85;
+  const lifeTarget = BREAKPOINT_TARGETS.life;
+  const gearTierTarget = BREAKPOINT_TARGETS.gearTier;
+  const spiritTarget = BREAKPOINT_TARGETS.spirit;
+  const armorDefTarget = BREAKPOINT_TARGETS.armorDefense;
 
   const life = estimateEnvoyLife(result.totalStats);
   const lifeMet = life >= lifeTarget;
@@ -253,10 +286,8 @@ export function evaluateBuildBreakpoints(
   );
   const gearTierMet = maxVirtue >= gearTierTarget;
 
-  const spiritCdrPct = Math.min(
-    90,
-    Math.round(Math.max(0, result.totalStats.spirit) * 1.5 * 10) / 10
-  );
+  const spiritCdrPct =
+    Math.round(computeSpiritCdr(result.totalStats.spirit) * 1000) / 10;
   const spiritCdrMet = result.totalStats.spirit >= spiritTarget;
 
   const armorPieces = [
@@ -276,7 +307,7 @@ export function evaluateBuildBreakpoints(
   let armorStatus: BreakpointStatus = 'suboptimal';
   if (allReqsMet && defMet) {
     armorStatus = 'optimal';
-  } else if (allReqsMet && rawTotal >= 60) {
+  } else if (allReqsMet && rawTotal >= BREAKPOINT_TARGETS.armorDefenseNear) {
     armorStatus = 'near';
   }
 
@@ -291,7 +322,7 @@ export function evaluateBuildBreakpoints(
     let pairedStatus: BreakpointStatus = 'suboptimal';
     if (reqsMet && hitCap) {
       pairedStatus = 'optimal';
-    } else if (reqsMet && pctOfCap >= 90) {
+    } else if (reqsMet && pctOfCap >= BREAKPOINT_TARGETS.pairedNearPct) {
       pairedStatus = 'near';
     }
 
@@ -587,6 +618,7 @@ export function solveStatMaxerAsync(
     }
     return {
       name: joinery.name,
+      virtue: joinery.virtue,
       tier: joinery.tier,
       cHalf: Math.min(5, cPip) / 2,
       sHalf: Math.min(5, sPip) / 2,
@@ -594,7 +626,19 @@ export function solveStatMaxerAsync(
     };
   });
 
+  // Many pact/talisman combinations land on the same virtue totals, so the
+  // (expensive) best-armor score is memoized per (C, S, G) triple.
+  const armorScoreCache = new Map<number, number>();
   const findBestArmorScore = (totalC: number, totalS: number, totalG: number) => {
+    const key = (totalC * 1024 + totalS) * 1024 + totalG;
+    const cached = armorScoreCache.get(key);
+    if (cached !== undefined) return cached;
+    const score = computeBestArmorScore(totalC, totalS, totalG);
+    armorScoreCache.set(key, score);
+    return score;
+  };
+
+  function computeBestArmorScore(totalC: number, totalS: number, totalG: number) {
     let helmMax = -1;
     let cuirassMax = -1;
     let leggingsMax = -1;
@@ -645,7 +689,7 @@ export function solveStatMaxerAsync(
       Math.max(0, cuirassMax) +
       Math.max(0, leggingsMax)
     );
-  };
+  }
 
   let maxTalismanC = 0;
   let maxTalismanS = 0;
@@ -656,9 +700,14 @@ export function solveStatMaxerAsync(
     if (t.stats.grace > maxTalismanG) maxTalismanG = t.stats.grace;
   }
 
-  const maxPactC = pactEnabled ? Math.min(6, availablePactPoints) : 0;
-  const maxPactS = pactEnabled ? Math.min(6, availablePactPoints) : 0;
-  const maxPactG = pactEnabled ? Math.min(6, availablePactPoints) : 0;
+  let maxPactC = 0;
+  let maxPactS = 0;
+  let maxPactG = 0;
+  for (const pc of pactCombinations) {
+    if (pc.courage > maxPactC) maxPactC = pc.courage;
+    if (pc.spirit > maxPactS) maxPactS = pc.spirit;
+    if (pc.grace > maxPactG) maxPactG = pc.grace;
+  }
 
   const requiredC = Math.max(minReqs.courage, weapon.requirements.courage || 0);
   const requiredS = Math.max(minReqs.spirit, weapon.requirements.spirit || 0);
@@ -688,18 +737,33 @@ export function solveStatMaxerAsync(
   let bestTiebreakerArmorDef = -1;
   let bestCappedDamage = -1;
 
-  let allocC = minCAlloc;
   const maxCAlloc = totalPoints - minSAlloc - minGAlloc;
+  const totalSteps = maxCAlloc - minCAlloc + 1;
+
+  // Search state kept across time slices so the UI thread is never blocked
+  // for longer than CHUNK_BUDGET_MS.
+  const CHUNK_BUDGET_MS = 12;
+  let allocC = minCAlloc;
+  let allocS = minSAlloc;
 
   function runTimeChunk() {
     if (isCancelled()) return;
     const startTick = performance.now();
-    let loopCounter = 0;
 
     while (allocC <= maxCAlloc) {
       const maxSAlloc = totalPoints - allocC - minGAlloc;
 
-      for (let allocS = minSAlloc; allocS <= maxSAlloc; allocS++) {
+      for (; allocS <= maxSAlloc; allocS++) {
+        if (performance.now() - startTick > CHUNK_BUDGET_MS) {
+          const completedSteps =
+            allocC - minCAlloc + (allocS - minSAlloc) / (maxSAlloc - minSAlloc + 1);
+          onProgress(
+            Math.min(99, Math.round((completedSteps / totalSteps) * 100))
+          );
+          setTimeout(runTimeChunk, 0);
+          return;
+        }
+
         const allocG = totalPoints - allocC - allocS;
         const allocation: VirtueSpread = {
           courage: allocC,
@@ -798,7 +862,11 @@ export function solveStatMaxerAsync(
               pact: mod.pact,
               extStats,
               totalStats: { courage: tC, spirit: tS, grace: tG },
-              optimalJoinery: { name: optJoinery.name, tier: optJoinery.tier },
+              optimalJoinery: {
+                name: optJoinery.name,
+                virtue: optJoinery.virtue,
+                tier: optJoinery.tier
+              },
               weapon,
               requiredDamageCap,
               hitDamageCap: cappedDamage >= requiredDamageCap,
@@ -814,18 +882,7 @@ export function solveStatMaxerAsync(
       }
 
       allocC++;
-      loopCounter++;
-      if (loopCounter % 15 === 0 && performance.now() - startTick > 15) {
-        const completedSteps = allocC - minCAlloc;
-        const totalSteps = maxCAlloc - minCAlloc + 1;
-        const percent = Math.min(
-          99,
-          Math.round((completedSteps / totalSteps) * 100)
-        );
-        onProgress(percent);
-        setTimeout(runTimeChunk, 0);
-        return;
-      }
+      allocS = minSAlloc;
     }
 
     onProgress(100);
@@ -835,11 +892,7 @@ export function solveStatMaxerAsync(
           ? null
           : {
               enabled: true,
-              virtue: bestConfig.optimalJoinery.name.includes('Mora')
-                ? 'courage'
-                : bestConfig.optimalJoinery.name.includes('Iridis')
-                  ? 'spirit'
-                  : 'grace',
+              virtue: bestConfig.optimalJoinery.virtue,
               tier: bestConfig.optimalJoinery.tier
             };
       bestConfig.optimalJoinery.calc = calculateWeaponStats(
@@ -854,6 +907,9 @@ export function solveStatMaxerAsync(
         for (const p of allowedArmor) {
           if (p.slot !== slot) continue;
           const c = calculateArmorStats(p, bestConfig!.totalStats, skews);
+          // Only consider pieces the build can actually equip, matching the
+          // scoring used during the search (findBestArmorScore).
+          if (!c.requirementsMet) continue;
           if (c.weightedTotal > maxW) {
             maxW = c.weightedTotal;
             best = { piece: p, calculated: c };

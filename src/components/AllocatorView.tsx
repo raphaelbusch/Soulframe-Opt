@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { lazy, Suspense, useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookmarkPlus,
@@ -29,7 +29,11 @@ import {
 } from '../utils/calculator';
 import { COPY, Language } from '../utils/i18n';
 import { PactSkillsPanel } from './PactSkillsPanel';
-import { VirtueRadarChart } from './VirtueRadarChart';
+
+// recharts is heavy; load the radar chart in its own chunk.
+const VirtueRadarChart = lazy(() =>
+  import('./VirtueRadarChart').then((m) => ({ default: m.VirtueRadarChart }))
+);
 
 interface AllocatorViewProps {
   lang: Language;
@@ -707,7 +711,11 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                   {t.allocator.radarSubtitle}
                 </p>
               </div>
-              <VirtueRadarChart stats={stats} lang={lang} />
+              <Suspense
+                fallback={<div className="h-64" aria-hidden="true" />}
+              >
+                <VirtueRadarChart stats={stats} lang={lang} />
+              </Suspense>
             </div>
           </div>
 

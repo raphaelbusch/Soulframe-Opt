@@ -28,6 +28,8 @@ import {
 import {
   EnvoyBudgetBounds,
   evaluateBuildBreakpoints,
+  MAX_MAXER_TOTAL_POINTS,
+  MAX_PACT_POINTS,
   solveStatMaxerAsync
 } from '../utils/calculator';
 import { COPY, Language } from '../utils/i18n';
@@ -188,7 +190,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
     setTimeout(() => {
       solveStatMaxerAsync(
         {
-          totalPoints: Math.min(500, Math.max(3, totalPoints)),
+          totalPoints: Math.min(MAX_MAXER_TOTAL_POINTS, Math.max(3, totalPoints)),
           minReqs: {
             courage: Math.max(1, minReqs.courage),
             spirit: Math.max(1, minReqs.spirit),
@@ -203,7 +205,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
           skews,
           joineryEnabled: true,
           pactEnabled,
-          availablePactPoints: Math.min(60, Math.max(0, pactPoints)),
+          availablePactPoints: Math.min(MAX_PACT_POINTS, Math.max(0, pactPoints)),
           pactPref
         },
         (pct) => {
@@ -384,12 +386,15 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                   id="maxer-total-pts"
                   type="number"
                   min={3}
-                  max={500}
+                  max={MAX_MAXER_TOTAL_POINTS}
                   readOnly={!manualEdit}
                   value={totalPoints}
                   onChange={(e) =>
                     onUpdateManualNumbers(
-                      Math.min(500, Math.max(0, parseInt(e.target.value, 10) || 0)),
+                      Math.min(
+                        MAX_MAXER_TOTAL_POINTS,
+                        Math.max(0, parseInt(e.target.value, 10) || 0)
+                      ),
                       extStats,
                       minReqs
                     )
@@ -562,12 +567,12 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                   <input
                     type="number"
                     min={0}
-                    max={60}
+                    max={MAX_PACT_POINTS}
                     value={pactPoints}
                     onChange={(e) =>
                       setPactPoints(
                         Math.min(
-                          60,
+                          MAX_PACT_POINTS,
                           Math.max(0, parseInt(e.target.value, 10) || 0)
                         )
                       )
