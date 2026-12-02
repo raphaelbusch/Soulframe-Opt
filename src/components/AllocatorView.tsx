@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { lazy, Suspense, useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookmarkPlus,
@@ -29,7 +29,25 @@ import {
 } from '../utils/calculator';
 import { COPY, Language } from '../utils/i18n';
 import { PactSkillsPanel } from './PactSkillsPanel';
-import { VirtueRadarChart } from './VirtueRadarChart';
+
+// Fill colour + filled percentage for the themed range sliders (.sf-range).
+function rangeStyle(
+  value: number,
+  min: number,
+  max: number,
+  color: string
+): React.CSSProperties {
+  const pct = max > min ? ((Math.min(max, Math.max(min, value)) - min) / (max - min)) * 100 : 0;
+  return {
+    ['--range-color' as string]: color,
+    ['--range-fill' as string]: `${pct}%`
+  };
+}
+
+// recharts is heavy; load the radar chart in its own chunk.
+const VirtueRadarChart = lazy(() =>
+  import('./VirtueRadarChart').then((m) => ({ default: m.VirtueRadarChart }))
+);
 
 interface AllocatorViewProps {
   lang: Language;
@@ -351,16 +369,16 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
         <button
           type="button"
           onClick={handleQuickSave}
-          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#141B24] text-slate-800 dark:text-slate-200 hover:border-[#9A7026] dark:hover:border-[#C89B4B] transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-raised text-slate-800 dark:text-slate-200 hover:border-accent-strong dark:hover:border-accent transition-colors whitespace-nowrap shrink-0"
         >
-          <BookmarkPlus className="w-4 h-4 text-[#9A7026] dark:text-[#C89B4B]" />
+          <BookmarkPlus className="w-4 h-4 text-accent-strong dark:text-accent" />
           <span>{presetSavedFlash ? '✓' : t.allocator.savePreset}</span>
         </button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Control Sidebar */}
-        <aside className="lg:col-span-4 space-y-5 bg-white dark:bg-[#111720] border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+        <aside className="lg:col-span-4 space-y-5 bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-5">
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -380,7 +398,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                 >
                   {t.allocator.envoyLevel}
                 </label>
-                <span className="font-mono-tabular font-semibold text-[#9A7026] dark:text-[#C89B4B]">
+                <span className="font-mono-tabular font-semibold text-accent-strong dark:text-accent">
                   {envoyBudget.envoyLevel} / 19 ({bounds.prismLimit} pts)
                 </span>
               </div>
@@ -397,7 +415,8 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                     envoyLevel: parseInt(e.target.value, 10) || 1
                   })
                 }
-                className="w-full h-1.5 rounded-lg cursor-pointer accent-[#C89B4B]"
+                className="sf-range"
+                style={rangeStyle(envoyBudget.envoyLevel, 1, 19, 'var(--color-accent)')}
               />
               <div className="flex justify-between text-[10px] font-mono-tabular text-slate-400">
                 <span>1 (17 pts)</span>
@@ -438,7 +457,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                           }
                         })
                       }
-                      className="w-full px-2 py-1.5 text-xs rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C89B4B]"
+                      className="w-full px-2 py-1.5 text-xs rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-accent"
                     >
                       <option value="none">— (0)</option>
                       <option value="courage">Courage +1</option>
@@ -494,7 +513,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                           }
                         })
                       }
-                      className="w-full px-2 py-1.5 text-xs font-mono-tabular rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C89B4B]"
+                      className="w-full px-2 py-1.5 text-xs font-mono-tabular rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-accent"
                     >
                       {PACT_NODE_TIERS.map((tier) => (
                         <option key={tier.tier} value={tier.bonus}>
@@ -568,7 +587,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                             }
                           })
                         }
-                        className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#C89B4B] ${
+                        className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-accent ${
                           isActive
                             ? elx.activeBg
                             : 'bg-slate-300 dark:bg-slate-700'
@@ -626,7 +645,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                 <button
                   type="button"
                   onClick={onSyncBudgetToMaxer}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#9A7026] dark:text-[#C89B4B] hover:underline transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-accent-strong dark:text-accent hover:underline transition-colors"
                 >
                   <span>{t.allocator.syncToMaxer}</span>
                   <ArrowRight className="w-3 h-3" />
@@ -641,20 +660,23 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                   {
                     key: 'courage',
                     label: t.courage,
-                    colorClass: 'accent-[#D9534F] text-[#C94440] dark:text-[#E57370]'
+                    colorClass: 'text-[#C94440] dark:text-[#E57370]',
+                    rangeColor: '#D9534F'
                   },
                   {
                     key: 'spirit',
                     label: t.spirit,
-                    colorClass: 'accent-[#2CA58D] text-[#218874] dark:text-[#4AD1B7]'
+                    colorClass: 'text-[#218874] dark:text-[#4AD1B7]',
+                    rangeColor: '#2CA58D'
                   },
                   {
                     key: 'grace',
                     label: t.grace,
-                    colorClass: 'accent-[#4A8FE7] text-[#3172C9] dark:text-[#70ADFA]'
+                    colorClass: 'text-[#3172C9] dark:text-[#70ADFA]',
+                    rangeColor: '#4A8FE7'
                   }
                 ] as const
-              ).map(({ key, label, colorClass }) => {
+              ).map(({ key, label, colorClass, rangeColor }) => {
                 const minVal = bounds.minVirtues[key];
                 const maxVal = bounds.maxVirtues[key];
                 return (
@@ -663,7 +685,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                       <div className="flex items-baseline gap-2">
                         <label
                           htmlFor={`alloc-${key}`}
-                          className={`text-sm font-medium ${colorClass.split(' ').slice(1).join(' ')}`}
+                          className={`text-sm font-medium ${colorClass}`}
                         >
                           {label}
                         </label>
@@ -680,7 +702,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                         onChange={(e) =>
                           updateVirtue(key, parseInt(e.target.value, 10))
                         }
-                        className="w-20 px-2.5 py-1 text-right text-sm font-mono-tabular rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C89B4B]"
+                        className="w-20 px-2.5 py-1 text-right text-sm font-mono-tabular rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-accent"
                       />
                     </div>
                     <input
@@ -691,7 +713,8 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                       onChange={(e) =>
                         updateVirtue(key, parseInt(e.target.value, 10))
                       }
-                      className={`w-full h-1.5 rounded-lg cursor-pointer ${colorClass.split(' ')[0]}`}
+                      className="sf-range"
+                      style={rangeStyle(stats[key], minVal, maxVal, rangeColor)}
                     />
                   </div>
                 );
@@ -707,7 +730,11 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                   {t.allocator.radarSubtitle}
                 </p>
               </div>
-              <VirtueRadarChart stats={stats} lang={lang} />
+              <Suspense
+                fallback={<div className="h-64" aria-hidden="true" />}
+              >
+                <VirtueRadarChart stats={stats} lang={lang} />
+              </Suspense>
             </div>
           </div>
 
@@ -727,7 +754,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                 id="alloc-pact"
                 value={selectedPactId}
                 onChange={(e) => onSelectPactId(e.target.value)}
-                className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C89B4B]"
+                className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-accent"
               >
                 {PACTS.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -752,7 +779,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                 id="alloc-rune"
                 value={selectedRuneId}
                 onChange={(e) => onSelectRuneId(e.target.value)}
-                className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C89B4B]"
+                className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-accent"
               >
                 <option value="">{t.allocator.noRune}</option>
                 {RUNES.map((r) => (
@@ -779,7 +806,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                 type="checkbox"
                 checked={joineryEnabled}
                 onChange={(e) => setJoineryEnabled(e.target.checked)}
-                className="w-4 h-4 rounded accent-[#C89B4B]"
+                className="w-4 h-4 rounded accent-accent"
               />
               <span>{t.allocator.joineries}</span>
             </label>
@@ -789,7 +816,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                 type="checkbox"
                 checked={onlyP17}
                 onChange={(e) => setOnlyP17(e.target.checked)}
-                className="w-4 h-4 rounded accent-[#C89B4B]"
+                className="w-4 h-4 rounded accent-accent"
               />
               <span>{t.allocator.includeP17Only}</span>
             </label>
@@ -811,7 +838,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                     setPrimaryClass(e.target.value);
                     setPrimaryMoveset('all');
                   }}
-                  className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100"
+                  className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app text-slate-900 dark:text-slate-100"
                 >
                   <option value="all">{t.allocator.allPrimaries}</option>
                   {primaryTypes.map((type) => (
@@ -832,7 +859,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                     setSidearmClass(e.target.value);
                     setSidearmMoveset('all');
                   }}
-                  className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100"
+                  className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app text-slate-900 dark:text-slate-100"
                 >
                   <option value="all">{t.allocator.allSidearms}</option>
                   {sidearmTypes.map((type) => (
@@ -852,7 +879,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                 <select
                   value={primaryMoveset}
                   onChange={(e) => setPrimaryMoveset(e.target.value)}
-                  className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100"
+                  className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app text-slate-900 dark:text-slate-100"
                 >
                   <option value="all">{t.allocator.anyMoveset}</option>
                   {primaryMovesets.map((m) => (
@@ -872,7 +899,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                 <select
                   value={sidearmMoveset}
                   onChange={(e) => setSidearmMoveset(e.target.value)}
-                  className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100"
+                  className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app text-slate-900 dark:text-slate-100"
                 >
                   <option value="all">{t.allocator.anyMoveset}</option>
                   {sidearmMovesets.map((m) => (
@@ -917,7 +944,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                           [item.key]: parseFloat(e.target.value) || 0
                         })
                       }
-                      className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+                      className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
                     />
                   </div>
                 ))}
@@ -937,13 +964,13 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
           />
 
           {/* Best Armor Trio + 3 Alternatives */}
-          <div className="bg-white dark:bg-[#111720] border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+          <div className="bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-5">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
               <div>
                 <h2 className="text-lg font-display font-semibold text-slate-900 dark:text-slate-100">
                   {t.allocator.bestArmorSet}
                 </h2>
-                <div className="text-xs font-medium text-[#9A7026] dark:text-[#C89B4B] mt-0.5">
+                <div className="text-xs font-medium text-accent-strong dark:text-accent mt-0.5">
                   {t.allocator.bestArmorOverall}
                 </div>
                 <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-400 font-mono-tabular">
@@ -964,7 +991,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                 <div className="text-xs text-slate-500 dark:text-slate-400">
                   {t.allocator.totalDef}
                 </div>
-                <div className="text-xl font-mono-tabular font-bold text-[#9A7026] dark:text-[#C89B4B]">
+                <div className="text-xl font-mono-tabular font-bold text-accent-strong dark:text-accent">
                   {armorTrios.overall.totalWeighted}
                 </div>
               </div>
@@ -980,12 +1007,12 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
               ).map(({ label, data }) => (
                 <div
                   key={label}
-                  className="p-3.5 rounded-lg bg-slate-50 dark:bg-[#0E131B] border border-slate-200/80 dark:border-slate-800/80"
+                  className="p-3.5 rounded-lg bg-slate-50 dark:bg-inset border border-slate-200/80 dark:border-slate-800/80"
                 >
                   <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
                     <span>{label}</span>
                     {data?.piece.patch && (
-                      <span className="font-semibold text-[#9A7026] dark:text-[#C89B4B]">
+                      <span className="font-semibold text-accent-strong dark:text-accent">
                         {data.piece.patch}
                         {data.piece.event ? ` · ${data.piece.event}` : ''}
                       </span>
@@ -997,7 +1024,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                         href={getWikiUrl(data.piece.name)}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 font-medium text-sm text-slate-900 dark:text-slate-100 hover:text-[#9A7026] dark:hover:text-[#C89B4B] transition-colors"
+                        className="inline-flex items-center gap-1 font-medium text-sm text-slate-900 dark:text-slate-100 hover:text-accent-strong dark:hover:text-accent transition-colors"
                       >
                         <span>{data.piece.name}</span>
                         <ExternalLink className="w-3 h-3 opacity-60 shrink-0" />
@@ -1043,7 +1070,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                       title: t.allocator.altArmorPhysMag,
                       highlightLabel: `${t.allocator.physical} + ${t.allocator.magick}`,
                       highlightValue: armorTrios.physMag.physPlusMag,
-                      highlightClass: 'text-[#9A7026] dark:text-[#C89B4B]',
+                      highlightClass: 'text-accent-strong dark:text-accent',
                       trio: armorTrios.physMag
                     },
                     {
@@ -1099,7 +1126,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                       ).map(({ label, data }) => (
                         <div
                           key={label}
-                          className="flex flex-col justify-between text-xs py-1.5 px-2.5 rounded-md bg-slate-50/80 dark:bg-[#0E131B]"
+                          className="flex flex-col justify-between text-xs py-1.5 px-2.5 rounded-md bg-slate-50/80 dark:bg-inset"
                         >
                           <div className="flex items-center justify-between gap-1 text-[11px] text-slate-500 dark:text-slate-400">
                             <span className="truncate">
@@ -1126,7 +1153,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                                 href={getWikiUrl(data.piece.name)}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-1 font-medium text-slate-800 dark:text-slate-200 hover:text-[#9A7026] dark:hover:text-[#C89B4B] truncate mt-0.5"
+                                className="inline-flex items-center gap-1 font-medium text-slate-800 dark:text-slate-200 hover:text-accent-strong dark:hover:text-accent truncate mt-0.5"
                               >
                                 <span className="truncate">{data.piece.name}</span>
                                 <ExternalLink className="w-3 h-3 opacity-50 shrink-0" />
@@ -1157,7 +1184,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t.compendium.searchPlaceholder}
-              className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111720] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C89B4B]"
+              className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
 
@@ -1170,7 +1197,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
           ).map(({ title, list }) => (
             <div
               key={title}
-              className="bg-white dark:bg-[#111720] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden"
+              className="bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden"
             >
               <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                 <h2 className="text-base font-display font-semibold text-slate-900 dark:text-slate-100">
@@ -1184,7 +1211,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 bg-slate-50/70 dark:bg-[#0D1219]">
+                    <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 bg-slate-50/70 dark:bg-inset">
                       <th className="py-2.5 px-4 font-medium">#</th>
                       <th className="py-2.5 px-4 font-medium">{t.allocator.weaponJoineryCol}</th>
                       <th className="py-2.5 px-4 font-medium">{t.allocator.classCol}</th>
@@ -1207,7 +1234,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                     {list.slice(0, 15).map((item, idx) => (
                       <tr
                         key={`${item.weapon.name}-${item.joinery.name}`}
-                        className="hover:bg-slate-50 dark:hover:bg-[#161E2A] transition-colors"
+                        className="hover:bg-slate-50 dark:hover:bg-raised transition-colors"
                       >
                         <td className="py-2.5 px-4 font-mono-tabular text-xs text-slate-500">
                           {idx + 1}
@@ -1218,12 +1245,12 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                               href={getWikiUrl(item.weapon.name)}
                               target="_blank"
                               rel="noreferrer"
-                              className="font-medium text-slate-900 dark:text-slate-100 hover:text-[#9A7026] dark:hover:text-[#C89B4B]"
+                              className="font-medium text-slate-900 dark:text-slate-100 hover:text-accent-strong dark:hover:text-accent"
                             >
                               {item.weapon.name}
                             </a>
                             {item.weapon.patch && (
-                              <span className="text-[11px] font-semibold text-[#9A7026] dark:text-[#C89B4B]">
+                              <span className="text-[11px] font-semibold text-accent-strong dark:text-accent">
                                 {item.weapon.patch}
                                 {item.weapon.event ? ` · ${item.weapon.event}` : ''}
                               </span>
@@ -1269,7 +1296,7 @@ export const AllocatorView: React.FC<AllocatorViewProps> = ({
                           <button
                             type="button"
                             onClick={() => onSendToMaxer(item.weapon)}
-                            className="text-xs font-medium text-[#9A7026] dark:text-[#C89B4B] hover:underline whitespace-nowrap"
+                            className="text-xs font-medium text-accent-strong dark:text-accent hover:underline whitespace-nowrap"
                           >
                             {t.allocator.maximizeBtn}
                           </button>

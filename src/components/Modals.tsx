@@ -60,7 +60,7 @@ export const WeaponModal: React.FC<WeaponModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="w-full max-w-3xl max-h-[85vh] bg-white dark:bg-[#111720] border border-slate-200 dark:border-slate-800 rounded-xl flex flex-col overflow-hidden">
+      <div className="w-full max-w-3xl max-h-[85vh] bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl flex flex-col overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <h2 className="text-lg font-display font-bold">
             {lang === 'pt' ? 'Selecionar Arma Alvo' : 'Select Target Weapon'}
@@ -82,7 +82,7 @@ export const WeaponModal: React.FC<WeaponModalProps> = ({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={COPY[lang].compendium.searchPlaceholder}
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
             />
           </div>
           <select
@@ -90,7 +90,7 @@ export const WeaponModal: React.FC<WeaponModalProps> = ({
             onChange={(e) =>
               setSlotFilter(e.target.value as 'all' | WeaponSlot)
             }
-            className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+            className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
           >
             <option value="all">
               {lang === 'pt' ? 'Todos os Slots' : 'All Slots'}
@@ -101,7 +101,7 @@ export const WeaponModal: React.FC<WeaponModalProps> = ({
           <select
             value={classFilter}
             onChange={(e) => setClassFilter(e.target.value)}
-            className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+            className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
           >
             <option value="all">
               {lang === 'pt' ? 'Todas as Classes' : 'All Classes'}
@@ -127,14 +127,14 @@ export const WeaponModal: React.FC<WeaponModalProps> = ({
                 }}
                 className={`text-left p-3.5 rounded-lg border transition-colors ${
                   active
-                    ? 'border-[#C89B4B] bg-[#C89B4B]/10'
-                    : 'border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 bg-slate-50 dark:bg-[#0D1219]'
+                    ? 'border-accent bg-accent/10'
+                    : 'border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 bg-slate-50 dark:bg-inset'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-semibold text-sm">{w.name}</span>
                   {w.patch && (
-                    <span className="text-[11px] font-semibold text-[#9A7026] dark:text-[#C89B4B]">
+                    <span className="text-[11px] font-semibold text-accent-strong dark:text-accent">
                       {w.patch}
                       {w.event ? ` · ${w.event}` : ''}
                     </span>
@@ -229,7 +229,7 @@ export const CustomItemModal: React.FC<CustomItemModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="w-full max-w-xl max-h-[88vh] bg-white dark:bg-[#111720] border border-slate-200 dark:border-slate-800 rounded-xl flex flex-col overflow-hidden">
+      <div className="w-full max-w-xl max-h-[88vh] bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl flex flex-col overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <h2 className="text-lg font-display font-bold">
             {lang === 'pt'
@@ -252,7 +252,7 @@ export const CustomItemModal: React.FC<CustomItemModalProps> = ({
               onClick={() => setKind('weapon')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md border ${
                 kind === 'weapon'
-                  ? 'border-[#C89B4B] bg-[#C89B4B]/15 text-[#9A7026] dark:text-[#E2BA6C]'
+                  ? 'border-accent bg-accent/15 text-accent-strong dark:text-accent-soft'
                   : 'border-slate-300 dark:border-slate-700'
               }`}
             >
@@ -263,7 +263,7 @@ export const CustomItemModal: React.FC<CustomItemModalProps> = ({
               onClick={() => setKind('talisman')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md border ${
                 kind === 'talisman'
-                  ? 'border-[#C89B4B] bg-[#C89B4B]/15 text-[#9A7026] dark:text-[#E2BA6C]'
+                  ? 'border-accent bg-accent/15 text-accent-strong dark:text-accent-soft'
                   : 'border-slate-300 dark:border-slate-700'
               }`}
             >
@@ -282,7 +282,7 @@ export const CustomItemModal: React.FC<CustomItemModalProps> = ({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={lang === 'pt' ? 'Ex: Novo Item P17+' : 'e.g. New P17+ Item'}
-                className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+                className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
               />
             </div>
 
@@ -296,7 +296,7 @@ export const CustomItemModal: React.FC<CustomItemModalProps> = ({
                     <select
                       value={slot}
                       onChange={(e) => setSlot(e.target.value as WeaponSlot)}
-                      className="w-1/2 px-2 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+                      className="w-1/2 px-2 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
                     >
                       <option value="Weapon">Weapon</option>
                       <option value="Sidearm">Sidearm</option>
@@ -305,7 +305,7 @@ export const CustomItemModal: React.FC<CustomItemModalProps> = ({
                       type="text"
                       value={wType}
                       onChange={(e) => setWType(e.target.value)}
-                      className="w-1/2 px-2 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+                      className="w-1/2 px-2 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
                     />
                   </div>
                 </div>
@@ -319,7 +319,7 @@ export const CustomItemModal: React.FC<CustomItemModalProps> = ({
                     onChange={(e) =>
                       setMaxAttack(parseInt(e.target.value, 10) || 0)
                     }
-                    className="w-full px-3 py-1.5 text-xs font-mono-tabular rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+                    className="w-full px-3 py-1.5 text-xs font-mono-tabular rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
                   />
                 </div>
                 <div>
@@ -332,7 +332,7 @@ export const CustomItemModal: React.FC<CustomItemModalProps> = ({
                     onChange={(e) =>
                       setDamageCap(parseInt(e.target.value, 10) || 0)
                     }
-                    className="w-full px-3 py-1.5 text-xs font-mono-tabular rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+                    className="w-full px-3 py-1.5 text-xs font-mono-tabular rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
                   />
                 </div>
               </>
@@ -350,7 +350,7 @@ export const CustomItemModal: React.FC<CustomItemModalProps> = ({
                   min={0}
                   value={reqC}
                   onChange={(e) => setReqC(parseInt(e.target.value, 10) || 0)}
-                  className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+                  className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
                 />
               </div>
               <div>
@@ -362,7 +362,7 @@ export const CustomItemModal: React.FC<CustomItemModalProps> = ({
                   min={0}
                   value={reqS}
                   onChange={(e) => setReqS(parseInt(e.target.value, 10) || 0)}
-                  className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+                  className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
                 />
               </div>
               <div>
@@ -374,7 +374,7 @@ export const CustomItemModal: React.FC<CustomItemModalProps> = ({
                   min={0}
                   value={reqG}
                   onChange={(e) => setReqG(parseInt(e.target.value, 10) || 0)}
-                  className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+                  className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
                 />
               </div>
             </div>
@@ -390,7 +390,7 @@ export const CustomItemModal: React.FC<CustomItemModalProps> = ({
                 min={0}
                 value={attC}
                 onChange={(e) => setAttC(parseInt(e.target.value, 10) || 0)}
-                className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+                className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
               />
             </div>
             <div>
@@ -402,7 +402,7 @@ export const CustomItemModal: React.FC<CustomItemModalProps> = ({
                 min={0}
                 value={attS}
                 onChange={(e) => setAttS(parseInt(e.target.value, 10) || 0)}
-                className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+                className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
               />
             </div>
             <div>
@@ -414,14 +414,14 @@ export const CustomItemModal: React.FC<CustomItemModalProps> = ({
                 min={0}
                 value={attG}
                 onChange={(e) => setAttG(parseInt(e.target.value, 10) || 0)}
-                className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+                className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
               />
             </div>
           </div>
 
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-[#9A7026] dark:bg-[#C89B4B] text-white dark:text-slate-950"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-accent-strong dark:bg-accent text-white dark:text-slate-950"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>{lang === 'pt' ? 'Adicionar Item' : 'Add Item'}</span>
@@ -520,7 +520,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="w-full max-w-xl max-h-[88vh] bg-white dark:bg-[#111720] border border-slate-200 dark:border-slate-800 rounded-xl flex flex-col overflow-hidden">
+      <div className="w-full max-w-xl max-h-[88vh] bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl flex flex-col overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <h2 className="text-lg font-display font-bold">
             {lang === 'pt' ? 'Builds Salvas e Exportação' : 'Saved Builds & Export'}
@@ -543,7 +543,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md bg-[#9A7026] dark:bg-[#C89B4B] text-white dark:text-slate-950"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md bg-accent-strong dark:bg-accent text-white dark:text-slate-950"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>
@@ -557,7 +557,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                 </span>
               </button>
             </div>
-            <pre className="p-3 rounded-lg bg-slate-100 dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-800 text-xs font-mono-tabular overflow-x-auto">
+            <pre className="p-3 rounded-lg bg-slate-100 dark:bg-app border border-slate-200 dark:border-slate-800 text-xs font-mono-tabular overflow-x-auto">
               {shareJson}
             </pre>
           </div>
@@ -577,7 +577,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                 {presets.map((p) => (
                   <div
                     key={p.id}
-                    className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1219] flex items-center justify-between gap-3"
+                    className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-inset flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
                       <div className="font-medium text-xs truncate">{p.name}</div>

@@ -28,6 +28,8 @@ import {
 import {
   EnvoyBudgetBounds,
   evaluateBuildBreakpoints,
+  MAX_MAXER_TOTAL_POINTS,
+  MAX_PACT_POINTS,
   solveStatMaxerAsync
 } from '../utils/calculator';
 import { COPY, Language } from '../utils/i18n';
@@ -188,7 +190,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
     setTimeout(() => {
       solveStatMaxerAsync(
         {
-          totalPoints: Math.min(500, Math.max(3, totalPoints)),
+          totalPoints: Math.min(MAX_MAXER_TOTAL_POINTS, Math.max(3, totalPoints)),
           minReqs: {
             courage: Math.max(1, minReqs.courage),
             spirit: Math.max(1, minReqs.spirit),
@@ -203,7 +205,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
           skews,
           joineryEnabled: true,
           pactEnabled,
-          availablePactPoints: Math.min(60, Math.max(0, pactPoints)),
+          availablePactPoints: Math.min(MAX_PACT_POINTS, Math.max(0, pactPoints)),
           pactPref
         },
         (pct) => {
@@ -233,12 +235,12 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Controls */}
-        <aside className="lg:col-span-4 space-y-5 bg-white dark:bg-[#111720] border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+        <aside className="lg:col-span-4 space-y-5 bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-5">
           <div>
             <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5">
               {t.maxer.targetWeapon}
             </div>
-            <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+            <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-app border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <div className="font-medium text-sm text-slate-900 dark:text-slate-100 truncate">
                   {selectedWeapon ? selectedWeapon.name : '—'}
@@ -269,7 +271,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
             {/* Link to Allocator Switch */}
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 text-sm font-medium text-slate-900 dark:text-slate-100">
-                <Link2 className="w-3.5 h-3.5 text-[#9A7026] dark:text-[#C89B4B]" />
+                <Link2 className="w-3.5 h-3.5 text-accent-strong dark:text-accent" />
                 <span>{t.maxer.linkedToAllocator}</span>
               </div>
               <button
@@ -277,9 +279,9 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                 role="switch"
                 aria-checked={linkedToAllocator}
                 onClick={() => onLinkedToAllocatorChange(!linkedToAllocator)}
-                className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#C89B4B] ${
+                className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-accent ${
                   linkedToAllocator
-                    ? 'bg-[#9A7026] dark:bg-[#C89B4B]'
+                    ? 'bg-accent-strong dark:bg-accent'
                     : 'bg-slate-300 dark:bg-slate-700'
                 }`}
               >
@@ -311,7 +313,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                     <span className="text-slate-600 dark:text-slate-400">
                       {t.maxer.guaranteedMin}
                     </span>
-                    <span className="font-mono-tabular font-semibold text-[#9A7026] dark:text-[#C89B4B]">
+                    <span className="font-mono-tabular font-semibold text-accent-strong dark:text-accent">
                       {allocatorBudgetBounds.minVirtues.courage}C /{' '}
                       {allocatorBudgetBounds.minVirtues.spirit}S /{' '}
                       {allocatorBudgetBounds.minVirtues.grace}G
@@ -352,7 +354,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                                 )
                               })
                             }
-                            className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+                            className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
                           />
                         </div>
                       );
@@ -374,7 +376,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                       type="checkbox"
                       checked={manualEdit}
                       onChange={(e) => setManualEdit(e.target.checked)}
-                      className="rounded accent-[#C89B4B]"
+                      className="rounded accent-accent"
                     />
                     <span>{t.maxer.manualEdit}</span>
                   </label>
@@ -384,20 +386,23 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                   id="maxer-total-pts"
                   type="number"
                   min={3}
-                  max={500}
+                  max={MAX_MAXER_TOTAL_POINTS}
                   readOnly={!manualEdit}
                   value={totalPoints}
                   onChange={(e) =>
                     onUpdateManualNumbers(
-                      Math.min(500, Math.max(0, parseInt(e.target.value, 10) || 0)),
+                      Math.min(
+                        MAX_MAXER_TOTAL_POINTS,
+                        Math.max(0, parseInt(e.target.value, 10) || 0)
+                      ),
                       extStats,
                       minReqs
                     )
                   }
                   className={`w-full px-3 py-2 text-sm font-mono-tabular rounded-lg border border-slate-300 dark:border-slate-700 ${
                     manualEdit
-                      ? 'bg-slate-50 dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100'
-                      : 'bg-slate-100 dark:bg-[#0E131B] text-slate-500 cursor-not-allowed'
+                      ? 'bg-slate-50 dark:bg-app text-slate-900 dark:text-slate-100'
+                      : 'bg-slate-100 dark:bg-inset text-slate-500 cursor-not-allowed'
                   }`}
                 />
 
@@ -427,7 +432,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                                   minReqs
                                 )
                               }
-                              className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+                              className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
                             />
                           </div>
                         ))}
@@ -461,7 +466,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                                   }
                                 )
                               }
-                              className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+                              className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
                             />
                           </div>
                         ))}
@@ -487,7 +492,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                 onChange={(e) =>
                   setTargetObjective(e.target.value as MaxerTargetObjective)
                 }
-                className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100"
+                className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app text-slate-900 dark:text-slate-100"
               >
                 <option value="armor">{t.maxer.objArmor}</option>
                 <option value="courage">{t.maxer.objCourage}</option>
@@ -520,7 +525,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                           [item.key]: parseFloat(e.target.value) || 0
                         })
                       }
-                      className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+                      className="w-full px-2 py-1 text-xs font-mono-tabular rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
                     />
                   </div>
                 ))}
@@ -532,7 +537,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                 type="checkbox"
                 checked={talismanEnabled}
                 onChange={(e) => setTalismanEnabled(e.target.checked)}
-                className="w-4 h-4 rounded accent-[#C89B4B]"
+                className="w-4 h-4 rounded accent-accent"
               />
               <span>{t.maxer.useTalismans}</span>
             </label>
@@ -547,7 +552,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                   type="checkbox"
                   checked={pactEnabled}
                   onChange={(e) => onPactEnabledChange(e.target.checked)}
-                  className="w-4 h-4 rounded accent-[#C89B4B]"
+                  className="w-4 h-4 rounded accent-accent"
                 />
                 <span>{t.maxer.usePactNodes}</span>
               </label>
@@ -562,17 +567,17 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                   <input
                     type="number"
                     min={0}
-                    max={60}
+                    max={MAX_PACT_POINTS}
                     value={pactPoints}
                     onChange={(e) =>
                       setPactPoints(
                         Math.min(
-                          60,
+                          MAX_PACT_POINTS,
                           Math.max(0, parseInt(e.target.value, 10) || 0)
                         )
                       )
                     }
-                    className="w-full px-2.5 py-1.5 text-sm font-mono-tabular rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+                    className="w-full px-2.5 py-1.5 text-sm font-mono-tabular rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
                   />
                 </div>
                 <div>
@@ -584,7 +589,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                     onChange={(e) =>
                       setPactPref(e.target.value as PactPreference)
                     }
-                    className="w-full px-2 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F14]"
+                    className="w-full px-2 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-app"
                   >
                     <option value="minimize">{t.maxer.pactMin}</option>
                     <option value="maximize">{t.maxer.pactMax}</option>
@@ -598,7 +603,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
             type="button"
             disabled={isRunning}
             onClick={handleRunOptimizer}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg bg-[#9A7026] hover:bg-[#825D1D] dark:bg-[#C89B4B] dark:hover:bg-[#D4AA5B] text-white dark:text-slate-950 transition-colors disabled:opacity-60"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg bg-accent-strong hover:bg-accent-strong-hover dark:bg-accent dark:hover:bg-accent-hover text-white dark:text-slate-950 transition-colors disabled:opacity-60"
           >
             <Calculator className="w-4 h-4" />
             <span>
@@ -609,7 +614,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
           {isRunning && (
             <div className="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
               <div
-                className="h-full bg-[#C89B4B] transition-all duration-150"
+                className="h-full bg-accent transition-all duration-150"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -619,8 +624,8 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
         {/* Right Output */}
         <section className="lg:col-span-8">
           {!hasRun && !isRunning && (
-            <div className="bg-white dark:bg-[#111720] border border-slate-200 dark:border-slate-800 rounded-xl p-10 text-center">
-              <Crosshair className="w-10 h-10 mx-auto text-[#C89B4B] mb-3" />
+            <div className="bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-10 text-center">
+              <Crosshair className="w-10 h-10 mx-auto text-accent mb-3" />
               <h2 className="text-lg font-display font-semibold text-slate-900 dark:text-slate-100">
                 {t.maxer.emptyTitle}
               </h2>
@@ -631,7 +636,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
           )}
 
           {hasRun && !isRunning && !result && (
-            <div className="bg-white dark:bg-[#111720] border border-red-300 dark:border-red-900/60 rounded-xl p-8 text-center">
+            <div className="bg-white dark:bg-surface border border-red-300 dark:border-red-900/60 rounded-xl p-8 text-center">
               <h2 className="text-lg font-display font-semibold text-red-700 dark:text-red-400">
                 {t.maxer.impossibleTitle}
               </h2>
@@ -644,7 +649,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
           {result && breakpoints && (
             <div className="space-y-6">
               {/* Header Summary & Allocation */}
-              <div className="bg-white dark:bg-[#111720] border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+              <div className="bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-5">
                 <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
                   <div>
                     <div className="flex flex-wrap items-center gap-2.5">
@@ -674,7 +679,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                       <div className="text-xs text-slate-500 dark:text-slate-400">
                         {t.allocator.dmg}
                       </div>
-                      <div className="text-2xl font-mono-tabular font-bold text-[#9A7026] dark:text-[#C89B4B]">
+                      <div className="text-2xl font-mono-tabular font-bold text-accent-strong dark:text-accent">
                         {result.optimalJoinery.calc?.finalDamage || 0}
                       </div>
                     </div>
@@ -683,9 +688,9 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onApplyResultToAllocator(result)}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 hover:border-[#C89B4B]"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 hover:border-accent"
                       >
-                        <ArrowLeft className="w-3.5 h-3.5 text-[#C89B4B]" />
+                        <ArrowLeft className="w-3.5 h-3.5 text-accent" />
                         <span>{t.maxer.applyToAllocator}</span>
                       </button>
 
@@ -696,9 +701,9 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                           setSavedFlash(true);
                           setTimeout(() => setSavedFlash(false), 1600);
                         }}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 hover:border-[#C89B4B]"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 hover:border-accent"
                       >
-                        <BookmarkPlus className="w-3.5 h-3.5 text-[#C89B4B]" />
+                        <BookmarkPlus className="w-3.5 h-3.5 text-accent" />
                         <span>{savedFlash ? '✓' : t.allocator.savePreset}</span>
                       </button>
                     </div>
@@ -785,7 +790,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                       <span className="font-medium text-slate-500 dark:text-slate-400">
                         {t.maxer.optimalAllocation}
                       </span>
-                      <span className="font-mono-tabular font-semibold text-[#9A7026] dark:text-[#C89B4B]">
+                      <span className="font-mono-tabular font-semibold text-accent-strong dark:text-accent">
                         {result.allocation.courage +
                           result.allocation.spirit +
                           result.allocation.grace +
@@ -821,7 +826,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                         return (
                           <div
                             key={key}
-                            className="p-3 rounded-lg bg-slate-50 dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-800"
+                            className="p-3 rounded-lg bg-slate-50 dark:bg-app border border-slate-200 dark:border-slate-800"
                           >
                             <div className={`text-xs ${colorClass}`}>{label}</div>
                             <div className="text-xl font-mono-tabular font-bold mt-0.5">
@@ -889,11 +894,11 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
 
               {/* Paired Secondary + Armor Trio */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-white dark:bg-[#111720] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+                <div className="bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
-                        <Sparkles className="w-4 h-4 text-[#C89B4B]" />
+                        <Sparkles className="w-4 h-4 text-accent" />
                         <span>{t.maxer.pairedSecondary}</span>
                       </div>
                       {breakpoints.paired && (
@@ -909,7 +914,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                           href={getWikiUrl(result.pairedWeapon.weapon.name)}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 text-base font-semibold text-slate-900 dark:text-slate-100 hover:text-[#C89B4B]"
+                          className="inline-flex items-center gap-1.5 text-base font-semibold text-slate-900 dark:text-slate-100 hover:text-accent"
                         >
                           <span>{result.pairedWeapon.weapon.name}</span>
                           <ExternalLink className="w-3.5 h-3.5 opacity-60" />
@@ -977,11 +982,11 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                   )}
                 </div>
 
-                <div className="bg-white dark:bg-[#111720] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+                <div className="bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
-                        <SlidersHorizontal className="w-4 h-4 text-[#C89B4B]" />
+                        <SlidersHorizontal className="w-4 h-4 text-accent" />
                         <span>{t.allocator.bestArmorSet}</span>
                       </div>
                       <div className="flex items-center gap-2.5">
@@ -989,7 +994,7 @@ export const StatMaxerView: React.FC<StatMaxerViewProps> = ({
                           status={breakpoints.armor.status}
                           labels={badgeLabels}
                         />
-                        <span className="text-sm font-mono-tabular font-bold text-[#9A7026] dark:text-[#C89B4B]">
+                        <span className="text-sm font-mono-tabular font-bold text-accent-strong dark:text-accent">
                           {result.armor.total}
                         </span>
                       </div>

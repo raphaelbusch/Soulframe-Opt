@@ -68,7 +68,7 @@ export const ExclusionsView: React.FC<ExclusionsViewProps> = ({
           <button
             type="button"
             onClick={onEnableAll}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#141B24] hover:border-[#C89B4B]"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-raised hover:border-accent"
           >
             <CheckSquare className="w-3.5 h-3.5 text-emerald-500" />
             <span>{t.exclusions.enableAll}</span>
@@ -76,7 +76,7 @@ export const ExclusionsView: React.FC<ExclusionsViewProps> = ({
           <button
             type="button"
             onClick={onDisableAll}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#141B24] hover:border-red-400"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-raised hover:border-red-400"
           >
             <Square className="w-3.5 h-3.5 text-slate-400" />
             <span>{t.exclusions.disableAll}</span>
@@ -91,7 +91,7 @@ export const ExclusionsView: React.FC<ExclusionsViewProps> = ({
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={t.exclusions.search}
-          className="w-full pl-10 pr-4 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#111720] focus:outline-none focus:ring-2 focus:ring-[#C89B4B]"
+          className="w-full pl-10 pr-4 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-surface focus:outline-none focus:ring-2 focus:ring-accent"
         />
       </div>
 
@@ -105,7 +105,7 @@ export const ExclusionsView: React.FC<ExclusionsViewProps> = ({
         ).map(({ title, items }) => (
           <div
             key={title}
-            className="bg-white dark:bg-[#111720] border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col max-h-[540px]"
+            className="bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col max-h-[540px]"
           >
             <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200 dark:border-slate-800">
               <h2 className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100">
@@ -123,14 +123,14 @@ export const ExclusionsView: React.FC<ExclusionsViewProps> = ({
                 return (
                   <label
                     key={item.name}
-                    className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md hover:bg-slate-50 dark:hover:bg-[#161E2A] cursor-pointer text-xs"
+                    className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md hover:bg-slate-50 dark:hover:bg-raised cursor-pointer text-xs"
                   >
                     <span className="flex items-center gap-2 min-w-0">
                       <input
                         type="checkbox"
                         checked={included}
                         onChange={() => onToggleItem(item.name)}
-                        className="w-3.5 h-3.5 rounded accent-[#C89B4B] shrink-0"
+                        className="w-3.5 h-3.5 rounded accent-accent shrink-0"
                       />
                       <span
                         className={`truncate ${
@@ -143,7 +143,7 @@ export const ExclusionsView: React.FC<ExclusionsViewProps> = ({
                       </span>
                     </span>
                     {item.patch && (
-                      <span className="text-[11px] font-semibold text-[#9A7026] dark:text-[#C89B4B] shrink-0">
+                      <span className="text-[11px] font-semibold text-accent-strong dark:text-accent shrink-0">
                         {item.patch}
                         {item.event ? ` · ${item.event}` : ''}
                       </span>

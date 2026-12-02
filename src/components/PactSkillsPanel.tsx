@@ -29,7 +29,7 @@ export const PactSkillsPanel: React.FC<PactSkillsPanelProps> = ({
   const t = COPY[lang];
 
   return (
-    <div className="bg-white dark:bg-[#111720] border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-5">
+    <div className="bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
         <div>
           <div className="flex items-center gap-2">
@@ -37,7 +37,7 @@ export const PactSkillsPanel: React.FC<PactSkillsPanelProps> = ({
               {selectedPact.name}
             </h2>
             {selectedPact.patch && (
-              <span className="text-xs font-semibold text-[#9A7026] dark:text-[#C89B4B]">
+              <span className="text-xs font-semibold text-accent-strong dark:text-accent">
                 {selectedPact.patch}
                 {selectedPact.event ? ` · ${selectedPact.event}` : ''}
               </span>
@@ -53,7 +53,7 @@ export const PactSkillsPanel: React.FC<PactSkillsPanelProps> = ({
         <div
           role="group"
           aria-label={t.allocator.selectPact}
-          className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-800"
+          className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-app border border-slate-200 dark:border-slate-800"
         >
           {PACTS.map((p) => {
             const active = p.id === selectedPact.id;
@@ -64,7 +64,7 @@ export const PactSkillsPanel: React.FC<PactSkillsPanelProps> = ({
                 onClick={() => onSelectPactId(p.id)}
                 className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-white dark:bg-[#1C2432] text-slate-950 dark:text-[#E2BA6C] shadow-xs'
+                    ? 'bg-white dark:bg-raised text-slate-950 dark:text-accent-soft shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
@@ -89,7 +89,7 @@ export const PactSkillsPanel: React.FC<PactSkillsPanelProps> = ({
           return (
             <div
               key={skill.name}
-              className="p-4 rounded-lg bg-slate-50 dark:bg-[#0E131B] border border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between gap-3"
+              className="p-4 rounded-lg bg-slate-50 dark:bg-inset border border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between gap-3"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
@@ -111,7 +111,7 @@ export const PactSkillsPanel: React.FC<PactSkillsPanelProps> = ({
               <div className="pt-3 border-t border-slate-200/70 dark:border-slate-800/70 space-y-2 text-xs">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
-                    <Flame className="w-3.5 h-3.5 text-[#C89B4B]" />
+                    <Flame className="w-3.5 h-3.5 text-accent" />
                     <span>
                       {lang === 'pt'
                         ? computed.damageLabelPt

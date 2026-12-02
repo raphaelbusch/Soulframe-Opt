@@ -1,17 +1,14 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import armorData from './data/armor.json';
 import { PACTS, RUNES } from './data/pactsAndRunes';
 import talismansData from './data/talismans.json';
 import weaponsData from './data/weapons.json';
 import { AllocatorView } from './components/AllocatorView';
-import { CompendiumView } from './components/CompendiumView';
-import { ExclusionsView } from './components/ExclusionsView';
 import {
   CustomItemModal,
   ExportModal,
   WeaponModal
 } from './components/Modals';
-import { StatMaxerView } from './components/StatMaxerView';
 import { ActiveTab, TopBar } from './components/TopBar';
 import { WorkspaceToolbar } from './components/WorkspaceToolbar';
 import {
@@ -26,13 +23,39 @@ import {
 import {
   clampStatsToBudget,
   computeBudgetBounds,
-  DEFAULT_ENVOY_BUDGET,
   reconcileStatsWithBudget
 } from './utils/calculator';
 import { Language } from './utils/i18n';
+import { applyTheme, parseTheme, THEME_STORAGE_KEY, ThemeId } from './utils/theme';
+import {
+  parseEnvoyBudget,
+  parseList,
+  parsePreset,
+  parseStringSet,
+  parseTalisman,
+  parseWeapon,
+  readJson
+} from './utils/storage';
+
+// Secondary tabs are loaded on demand to keep the initial bundle small.
+const StatMaxerView = lazy(() =>
+  import('./components/StatMaxerView').then((m) => ({ default: m.StatMaxerView }))
+);
+const CompendiumView = lazy(() =>
+  import('./components/CompendiumView').then((m) => ({ default: m.CompendiumView }))
+);
+const ExclusionsView = lazy(() =>
+  import('./components/ExclusionsView').then((m) => ({ default: m.ExclusionsView }))
+);
+
+const TabFallback = () => (
+  <div className="py-16 text-center text-sm text-slate-500 dark:text-slate-400">
+    …
+  </div>
+);
 
 const STORAGE_KEYS = {
-  theme: 'sf_theme_v2',
+  theme: THEME_STORAGE_KEY,
   lang: 'sf_lang_v3',
   exclusions: 'sf_exclusions_v2',
   customWeapons: 'sf_custom_weapons_v2',
@@ -44,45 +67,18 @@ const STORAGE_KEYS = {
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('allocator');
 
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.theme);
-    return saved ? saved === 'dark' : true;
-  });
+  const [theme, setTheme] = useState<ThemeId>(() =>
+    parseTheme(localStorage.getItem(STORAGE_KEYS.theme))
+  );
 
   const [lang, setLang] = useState<Language>(() => {
     const saved = localStorage.getItem(STORAGE_KEYS.lang);
     return saved === 'pt' ? 'pt' : 'en';
   });
 
-  const [envoyBudget, setEnvoyBudget] = useState<EnvoyBudgetConfig>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.envoyBudget);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        return {
-          envoyLevel: Math.max(1, Math.min(19, Number(parsed.envoyLevel) || 19)),
-          quests: {
-            wolf: parsed.quests?.wolf || 'none',
-            bear: parsed.quests?.bear || 'none',
-            inquisitor: parsed.quests?.inquisitor || parsed.quests?.stag || 'none'
-          },
-          pactNodes: {
-            courage: Number(parsed.pactNodes?.courage) || 0,
-            spirit: Number(parsed.pactNodes?.spirit) || 0,
-            grace: Number(parsed.pactNodes?.grace) || 0
-          },
-          elixirs: {
-            courage: Boolean(parsed.elixirs?.courage),
-            spirit: Boolean(parsed.elixirs?.spirit),
-            grace: Boolean(parsed.elixirs?.grace)
-          }
-        };
-      }
-    } catch {
-      // ignore invalid storage
-    }
-    return DEFAULT_ENVOY_BUDGET;
-  });
+  const [envoyBudget, setEnvoyBudget] = useState<EnvoyBudgetConfig>(() =>
+    parseEnvoyBudget(readJson(STORAGE_KEYS.envoyBudget))
+  );
 
   const [stats, setStats] = useState<VirtueSpread>(() =>
     clampStatsToBudget({ courage: 15, spirit: 8, grace: 12 }, envoyBudget)
@@ -90,41 +86,26 @@ export default function App() {
   const [selectedPactId, setSelectedPactId] = useState<string>('ode-shrike');
   const [selectedRuneId, setSelectedRuneId] = useState<string>('crimsonfell');
 
-  const [excludedItems, setExcludedItems] = useState<Set<string>>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.exclusions);
-      return raw ? new Set(JSON.parse(raw)) : new Set();
-    } catch {
-      return new Set();
-    }
-  });
+  const [excludedItems, setExcludedItems] = useState<Set<string>>(() =>
+    parseStringSet(readJson(STORAGE_KEYS.exclusions))
+  );
 
-  const [customWeapons, setCustomWeapons] = useState<Weapon[]>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.customWeapons);
-      return raw ? JSON.parse(raw) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [customWeapons, setCustomWeapons] = useState<Weapon[]>(() =>
+    parseList(readJson(STORAGE_KEYS.customWeapons), parseWeapon).map((w) => ({
+      ...w,
+      isCustom: true
+    }))
+  );
 
-  const [customTalismans, setCustomTalismans] = useState<Talisman[]>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.customTalismans);
-      return raw ? JSON.parse(raw) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [customTalismans, setCustomTalismans] = useState<Talisman[]>(() =>
+    parseList(readJson(STORAGE_KEYS.customTalismans), parseTalisman).map(
+      (tl) => ({ ...tl, isCustom: true })
+    )
+  );
 
-  const [presets, setPresets] = useState<SavedBuildPreset[]>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.presets);
-      return raw ? JSON.parse(raw) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [presets, setPresets] = useState<SavedBuildPreset[]>(() =>
+    parseList(readJson(STORAGE_KEYS.presets), parsePreset)
+  );
 
   const allWeapons = useMemo<Weapon[]>(
     () => [...(weaponsData as Weapon[]), ...customWeapons],
@@ -175,11 +156,9 @@ export default function App() {
 
   // Sync theme class on <html>
   useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) root.classList.add('dark');
-    else root.classList.remove('dark');
-    localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
-  }, [isDark]);
+    applyTheme(theme);
+    localStorage.setItem(STORAGE_KEYS.theme, theme);
+  }, [theme]);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.lang, lang);
@@ -332,7 +311,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100">
+    <div className="app-shell min-h-screen flex flex-col bg-slate-50 dark:bg-app text-slate-900 dark:text-slate-100">
       <TopBar
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -343,8 +322,8 @@ export default function App() {
       <WorkspaceToolbar
         lang={lang}
         onLangChange={setLang}
-        isDark={isDark}
-        onToggleTheme={() => setIsDark((d) => !d)}
+        theme={theme}
+        onThemeChange={setTheme}
         counts={{
           weapons: allWeapons.length,
           armor: allArmor.length,
@@ -356,6 +335,7 @@ export default function App() {
       />
 
       <main className="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 py-7">
+        <Suspense fallback={<TabFallback />}>
         {activeTab === 'allocator' && (
           <AllocatorView
             lang={lang}
@@ -462,6 +442,7 @@ export default function App() {
             onDisableAll={handleDisableAll}
           />
         )}
+        </Suspense>
       </main>
 
       <footer className="border-t border-slate-200 dark:border-slate-800/80 py-5 px-4 sm:px-6 text-xs text-slate-500 dark:text-slate-400">

@@ -1,13 +1,14 @@
 import { Pact, Rune } from '../types/soulframe';
+import { computeSpiritCdr } from '../utils/calculator';
 
-// Verified Wiki formula: Spirit reduces Pact Arcanic cooldowns by 1.5% per point, capped at 90% (at 60 Spirit)
+// Spirit cooldown reduction formula lives in utils/calculator.ts (computeSpiritCdr).
 function computeCooldown(
   baseSeconds: number,
   spirit: number,
   scalesWithSpirit = true
 ): number {
   if (!scalesWithSpirit || baseSeconds <= 0) return baseSeconds;
-  const reduction = Math.min(0.9, Math.max(0, spirit) * 0.015);
+  const reduction = computeSpiritCdr(spirit);
   return Math.round(baseSeconds * (1 - reduction) * 10) / 10;
 }
 

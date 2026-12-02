@@ -85,9 +85,9 @@ export const VirtuePrism: React.FC<VirtuePrismProps> = ({
         />
         <polygon
           points={`${valC} ${valS} ${valG}`}
-          fill="#C89B4B"
+          fill="var(--color-accent)"
           fillOpacity="0.24"
-          stroke="#C89B4B"
+          stroke="var(--color-accent)"
           strokeWidth="2"
           strokeLinejoin="round"
         />
@@ -156,7 +156,7 @@ export const VirtuePrism: React.FC<VirtuePrismProps> = ({
             <span className="text-slate-500 dark:text-slate-400">
               {t.maxer.totalPointsSum}
             </span>
-            <span className="font-mono-tabular font-semibold text-[#9A7026] dark:text-[#C89B4B]">
+            <span className="font-mono-tabular font-semibold text-accent-strong dark:text-accent">
               {stats.courage + stats.spirit + stats.grace} pts
             </span>
           </div>
